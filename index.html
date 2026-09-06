@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>浮岛住宅设计需求清单 · RESIDENTIAL REQUIREMENTS</title>
+<style>
+:root{
+  --ink:#1b1b1b; --sub:#726c60; --line:#e0dad0; --soft:#efeae1;
+  --bg:#f6f3ee; --card:#fffefb; --brand:#2f4f43; --brand-soft:#e8efea;
+  --accent:#b0703a; --ask:#c8892a;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  font-size:15px; line-height:1.75; -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:820px;margin:0 auto;padding:0 0 120px}
+
+/* ---------- 封面 ---------- */
+.cover{padding:46px 22px 30px;text-align:center;border-bottom:1px solid var(--line)}
+.cover .studio{font-family:Georgia,"Times New Roman",serif;letter-spacing:.34em;font-size:11px;color:var(--sub);text-transform:uppercase}
+.cover h1{margin:16px 0 6px;font-size:27px;letter-spacing:.06em;font-weight:600}
+.cover .en{font-family:Georgia,serif;letter-spacing:.2em;font-size:10.5px;color:var(--sub);text-transform:uppercase}
+.cover .rule{width:44px;height:2px;background:var(--brand);margin:20px auto}
+.cover p.lead{font-size:13.5px;color:var(--sub);text-align:left;line-height:1.95;margin:0 auto;max-width:560px}
+.cover .f3{display:flex;gap:8px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.cover .f3 span{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:5px 14px;font-size:12px;color:var(--brand)}
+.cover .f3 b{font-weight:600}
+
+/* ---------- 提示条 ---------- */
+.tips{margin:14px 14px 0;background:var(--brand-soft);border:1px solid #d3e0d6;border-radius:12px;padding:12px 14px;font-size:12.5px;color:#3b5a4c;line-height:1.8}
+.tips b{color:var(--brand)}
+
+/* ---------- 章节 ---------- */
+.section{padding:34px 14px 0}
+.sec-head{border-top:2px solid var(--ink);padding-top:12px;margin-bottom:6px}
+.sec-no{font-family:Georgia,serif;font-size:34px;line-height:1;color:var(--brand);font-weight:600}
+.sec-title{font-size:20px;font-weight:600;letter-spacing:.04em;margin-top:2px}
+.sec-en{font-family:Georgia,serif;letter-spacing:.24em;font-size:9.5px;color:var(--sub);text-transform:uppercase;margin-top:3px}
+.sec-lead{font-size:13px;color:var(--sub);margin:12px 0 4px;line-height:1.9}
+
+.group{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 15px 14px;margin-top:16px}
+.g-head{display:flex;align-items:baseline;gap:9px;border-bottom:1px dashed var(--line);padding-bottom:9px;margin-bottom:12px}
+.g-cn{font-size:16px;font-weight:600;letter-spacing:.03em}
+.g-en{font-family:Georgia,serif;letter-spacing:.16em;font-size:9px;color:var(--sub);text-transform:uppercase}
+.g-note{font-size:12.5px;color:var(--sub);background:#faf8f4;border-left:2px solid var(--soft);padding:8px 10px;border-radius:0 6px 6px 0;margin:0 0 12px;line-height:1.85}
+.g-note em{font-style:normal;color:var(--brand)}
+
+.item{margin:14px 0 0}
+.q{display:flex;align-items:flex-start;gap:8px;font-size:14px;font-weight:600;line-height:1.7}
+.q .qi{font-family:Georgia,serif;color:var(--accent);font-size:13px;flex:0 0 auto;padding-top:1px}
+.q .qt{flex:1}
+.askbtn{flex:0 0 auto;width:22px;height:22px;line-height:20px;text-align:center;border:1px solid var(--line);border-radius:50%;font-size:12px;color:var(--sub);background:#fff;font-weight:700}
+.askbtn.on{background:var(--ask);border-color:var(--ask);color:#fff}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:9px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-size:13.5px;line-height:1.6;transition:.15s}
+.opt:active{background:#faf8f4}
+.opt.checked{border-color:var(--brand);background:#f4f8f5}
+.opt.def{border-style:dashed;background:#fcfbf8}
+.opt input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:18px;height:18px;margin:2px 0 0;border:1.5px solid #bcb5a8;border-radius:4px;background:#fff;position:relative}
+.opt input:checked{background:var(--brand);border-color:var(--brand)}
+.opt input:checked::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:9px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+.opt input[type=radio]{border-radius:50%}
+.opt input[type=radio]:checked::after{content:"";left:4px;top:4px;width:8px;height:8px;background:#fff;border:none;border-radius:50%;transform:none}
+.opt .lb{flex:1;word-break:break-word}
+.opt .lb .sub{display:block;color:var(--sub);font-size:12px}
+.opt.asksign{border-color:var(--ask);background:#fdf7ec}
+.field{display:flex;align-items:center;gap:6px}
+.field .unit{font-size:12px;color:var(--sub)}
+input[type=text],input[type=number],input[type=date],textarea{
+  font-family:inherit;font-size:14px;color:var(--ink);background:#fff;
+  border:none;border-bottom:1.2px solid #c9c3b7;border-radius:0;padding:5px 4px;width:100%;
+}
+input:focus,textarea:focus{outline:none;border-bottom-color:var(--brand)}
+textarea{border:1px solid var(--line);border-radius:9px;padding:9px 10px;line-height:1.7;resize:vertical}
+.opt input[type=text]{width:auto;min-width:78px;flex:1;border-bottom:1.2px solid #c9c3b7}
+.f-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:9px}
+.f-row .f{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--sub)}
+.f-row .f input{width:96px}
+.sub-q{margin:8px 0 0 12px;padding-left:11px;border-left:2px solid var(--soft)}
+.sub-q .q{font-size:13px;font-weight:500;color:#3a352c}
+.other{margin-top:10px}
+.other textarea{background:#fcfbf8}
+
+/* ---------- 章节导航 ---------- */
+.nav{position:sticky;top:0;z-index:30;background:rgba(246,243,238,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:9px 12px;-webkit-overflow-scrolling:touch}
+.nav a{flex:0 0 auto;font-size:12.5px;color:var(--sub);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:16px;padding:5px 13px;white-space:nowrap}
+.nav a.active{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* ---------- 进度 ---------- */
+.bar{height:3px;background:var(--soft);position:sticky;top:0;z-index:31}
+.bar i{display:block;height:100%;background:var(--brand);width:0;transition:.3s}
+
+/* ---------- 底部操作 ---------- */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,254,251,.97);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:9px;align-items:center;max-width:820px;margin:0 auto}
+.dock .info{flex:0 0 auto;font-size:11.5px;color:var(--sub);line-height:1.4}
+.dock .info b{color:var(--brand);font-size:13px}
+.btn{flex:1;border:none;border-radius:11px;padding:12px 10px;font-size:15px;font-weight:600;font-family:inherit}
+.btn-main{background:var(--brand);color:#fff}
+.btn-ghost{background:#fff;color:var(--sub);border:1px solid var(--line);flex:0 0 auto;padding:12px 14px;font-weight:500;font-size:13.5px}
+
+/* ---------- 待沟通 / 打印页 ---------- */
+#pending{display:none}
+#pending .p-item{border-bottom:1px dashed var(--line);padding:7px 0;font-size:13px}
+#pending .p-q{color:var(--ask);font-weight:600}
+.foot{text-align:center;padding:34px 20px 10px;color:var(--sub);font-size:11.5px;line-height:1.9}
+.foot .sig{font-family:Georgia,serif;letter-spacing:.2em;font-size:10px;text-transform:uppercase;color:#9a9385}
+
+/* ---------- 浮层 ---------- */
+.mask{position:fixed;inset:0;z-index:60;background:rgba(27,27,27,.45);display:none;align-items:flex-end;justify-content:center}
+.mask.on{display:flex}
+.modal{background:#fff;width:100%;max-width:820px;max-height:82vh;overflow-y:auto;
+  border-radius:16px 16px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.modal h3{margin:0 0 10px;font-size:16px}
+.modal p{font-size:13px;color:var(--sub);line-height:1.8;margin:0 0 12px}
+.modal textarea{width:100%;min-height:96px;font-size:12px;line-height:1.6;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-family:inherit}
+.modal .row{display:flex;gap:8px;margin-top:10px}
+.modal .row .btn{font-size:14px;padding:11px}
+
+/* ---------- 微信引导 ---------- */
+.wx-guide{position:fixed;inset:0;z-index:70;background:rgba(27,27,27,.55);display:none;align-items:flex-end;justify-content:center}
+.wx-guide.on{display:flex}
+.wg-card{background:var(--card);width:100%;max-width:820px;border-radius:16px 16px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom))}
+.wg-title{font-size:17px;font-weight:600;margin-bottom:12px;color:var(--brand)}
+.wg-p{font-size:14px;margin:0 0 10px}
+.wg-step{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:#3a352c;margin:0 0 9px;line-height:1.6}
+.wg-step span{flex:0 0 auto;width:19px;height:19px;line-height:19px;text-align:center;background:var(--brand);color:#fff;border-radius:50%;font-size:11.5px;margin-top:2px}
+.wg-note{font-size:12.5px;color:var(--sub);background:#faf8f4;border-radius:8px;padding:9px 11px;margin:12px 0 0;line-height:1.75}
+.wg-later{display:block;width:100%;border:none;background:none;color:var(--sub);font-size:13px;margin-top:12px;font-family:inherit}
+
+/* ---------- 生成中 ---------- */
+.busy{position:fixed;inset:0;z-index:90;background:rgba(255,254,251,.92);display:none;flex-direction:column;
+  align-items:center;justify-content:center;gap:14px;font-size:14px;color:var(--brand)}
+.busy.on{display:flex}
+.spin{width:34px;height:34px;border:3px solid var(--soft);border-top-color:var(--brand);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.pdfview{width:100%;height:70vh;border:1px solid var(--line);border-radius:10px;background:#fff}
+
+/* ---------- 打印 ---------- */
+@media print{
+  @page{size:A4;margin:13mm 12mm}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  body{background:#fff;font-size:10.5pt;line-height:1.6}
+  .nav,.bar,.dock,.tips,.askbtn,.no-print{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .cover{padding:0 0 14px}
+  .cover h1{font-size:19pt}
+  .section{padding:0 0 10px;break-inside:auto}
+  #form .section{break-before:page}
+  #form .section:first-child{break-before:avoid}
+  .sec-head{break-after:avoid}
+  .sec-no{font-size:22pt}
+  .group{break-inside:auto;border-color:#ccc;border-radius:4px;padding:9px 10px;margin-top:9px;background:#fff}
+  .item,.opt,.sub-q,textarea,.g-head{break-inside:avoid}
+  .g-head{break-after:avoid}
+  .opt{padding:3px 4px;border-color:#ddd;gap:6px;font-size:9.5pt}
+  .opt input{width:11px;height:11px;border-color:#888}
+  .opt input:checked::after{left:3px;top:0;width:3px;height:6px;border-width:0 2px 2px 0}
+  .opt input[type=radio]:checked::after{left:2.5px;top:2.5px;width:5px;height:5px}
+  .q{font-size:10pt}
+  .g-cn{font-size:12pt}
+  .cover p.lead{font-size:9pt}
+  .g-note,.sec-lead{font-size:8.5pt}
+  #pending{display:block;break-before:page}
+  .foot{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<div class="bar"><i id="barIn"></i></div>
+<nav class="nav" id="nav"></nav>
+
+<div class="wrap" id="wrap">
+
+  <header class="cover">
+    <div class="studio">Fu Island Design Studio</div>
+    <h1>浮岛住宅设计需求清单</h1>
+    <div class="en">Residential Requirements</div>
+    <div class="rule"></div>
+    <p class="lead">
+      好设计，每一处都有缘由。这份清单就是源头。<br>
+      它不同于普通的需求表——本清单基于住宅设计 <b>3F 法则</b>：<br>
+      <b>功能 Function</b>，确保住宅的舒适度：功能是否齐备、动线是否流畅、收纳是否充足、尺寸是否合身。它们无关风格，它们就是生活本身。<br>
+      <b>形态 Form</b>，确保住宅的情绪价值：以色调、造型、材质、比例、光影为颜料，塑造属于你的空间气质。家不仅要好用，更应该让人长居久安。<br>
+      <b>财务 Finance</b>，确保从图纸到落地：预算如何分配、工艺如何匹配，每一笔投入是否花在对的地方。能落地的才叫设计，不然它叫图纸。
+    </p>
+    <div class="f3"><span><b>Function</b> 功能</span><span><b>Form</b> 形态</span><span><b>Finance</b> 财务</span></div>
+    <p class="lead" style="margin-top:18px;color:#8a8375;font-size:12.5px">
+      填写这份清单需要花些时间，但比起未来几年甚至几十年的居住体验，这点时间绝对值。<br>
+      无论您选择与否，这份清单，都是一个好设计的开始。
+    </p>
+  </header>
+
+  <div class="tips">
+    <b>怎么填：</b>点选项即可，可多选；<b>不确定的地方可以空着</b>，也可以点题干右边的 <b>?</b> 标记「需与设计师沟通确认」，我们面谈时一起定。<br>
+    <b>没填完没关系</b>，随时可以导出；手机会自动保存草稿，下次打开接着填。<br>
+    <b>导出 PDF：</b>点底部「导出 PDF」→ 在打印预览页选择「存储为 PDF / 另存为 PDF」→ 通过微信发送给设计师即可（iPhone：打印预览页放大预览图后点分享；安卓：选择「另存为 PDF」）。
+  </div>
+
+  <div id="form"></div>
+
+  <section id="pending">
+    <div class="sec-head">
+      <div class="sec-no">※</div>
+      <div class="sec-title">待沟通清单</div>
+      <div class="sec-en">To be confirmed with designer</div>
+    </div>
+    <div class="sec-lead">以下条目业主标记了疑问或暂未确定，需设计师在沟通中确认后再推进。</div>
+    <div id="pendingList"></div>
+  </section>
+
+  <div class="foot">
+    <div class="sig">Fu Island Design Studio</div>
+    中国·杭州良渚数字文化社区 4 栋 15 楼 1504 号<br>
+    444082615@qq.com · 17316903705
+    <div style="margin-top:14px;letter-spacing:.1em">筑梦浮岛，心安即归处</div>
+    <div id="printTime" style="margin-top:8px;color:#a49d8e"></div>
+  </div>
+</div>
+
+<div class="dock">
+  <div class="info">已填<br><b id="pc">0</b></div>
+  <button class="btn btn-main" onclick="doExport()">导出 PDF</button>
+  <button class="btn btn-ghost" onclick="showBackup()">进度码</button>
+  <button class="btn btn-ghost" onclick="clearAll()">清空</button>
+</div>
+
+<!-- 通用浮层 -->
+<div class="mask" id="mask" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modal"></div>
+</div>
+
+<!-- 微信引导 -->
+<div class="wx-guide" id="wxGuide">
+  <div class="wg-card">
+    <div class="wg-title">为了导出更清晰的 PDF</div>
+    <p class="wg-p">建议用 <b>Safari</b> 打开本页：</p>
+    <p class="wg-step"><span>1</span>点右上角 <b>···</b> 菜单</p>
+    <p class="wg-step"><span>2</span>选择 <b>在 Safari 中打开</b></p>
+    <p class="wg-step"><span>3</span>在 Safari 底部点 <b>导出 PDF</b> → 打印预览页放大后选 <b>存储为 PDF</b></p>
+    <p class="wg-note">直接在微信里也可以生成，点下方「就在微信里生成」即可，清晰度和文件体积会略逊一些。</p>
+    <button class="btn btn-main" style="margin-top:14px" onclick="openInSafariHint()">去 Safari 打开</button>
+    <button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="stayInWx()">就在微信里生成</button>
+    <button class="wg-later" onclick="closeGuide()">本次先填写，稍后再说</button>
+  </div>
+</div>
+
+<script>
+/* ============ 数据结构 ============
+   item: {q, n, t:'radio'|'check'|'text'|'area', opts:[], def:[默认勾选], ph, unit}
+   opt : {l:'文字', sub:'注释', f:{ph:'',unit:''}, sub_q:[子题], ask:true}
+=================================== */
+var DATA = [];
+</script>
+
+<script>
+/* ============ 01 基础信息 ============ */
+DATA.push({
+  no:'01', cls:'c-01', cn:'基础信息', en:'Base Information',
+  lead:'本章节会收集您的房屋信息、家庭成员信息。房屋信息，决定了设计的物理边界；家庭成员，决定了空间要回应谁的需求。在进入 3F 之前，先把事实摊开——设计不是凭感觉，而是从已知出发。',
+  groups:[
+    {cn:'房屋概况', en:'Property Overview', items:[
+      {t:'text', q:'住宅地址', rows:[
+        {ph:'小区名字', w:'100%'},
+        {ph:'省 / 市 / 区 / 路 / 号 / 栋 / 单元 / 室'}
+      ]},
+      {t:'text', q:'房屋面积', rows:[{ph:'建筑面积', unit:'m²'},{ph:'套内面积（不确定可不填）', unit:'m²'}]},
+      {t:'check', q:'房屋状态', opts:[{l:'毛坯房'},{l:'精装房'},{l:'老房翻新'}]},
+      {t:'area', q:'户型图与现场资料', note:'请提供户型图（已标注承重墙，可向开发商、物业索取）及现场图片或视频。照片：每个空间至少 1 张，重点拍厨卫（管道位置、排水口）、阳台（上下水、外机位）、墙面（裂缝、渗水）、顶面（梁的位置和高度）。视频：从入户门开始走一遍，每个房间转到即可。', ph:'已发送给设计师 / 待发送 / 备注说明……'}
+    ]},
+    {cn:'居住规划', en:'Residential Planning', items:[
+      {t:'check', q:'房屋用途', opts:[{l:'婚房'},{l:'学区房'},{l:'改善型'},{l:'养老房'},{l:'度假房'},{l:'过渡房'},{l:'出租房'}]},
+      {t:'radio', q:'计划居住时间', opts:[{l:'3 年以内'},{l:'3-5 年'},{l:'5-10 年'},{l:'10 年以上'}]},
+      {t:'text', q:'计划入住时间', rows:[{ph:'年 / 月'},{ph:'距离现在还有几个月'}]}
+    ]},
+    {cn:'居住成员', en:'Household Members', items:[
+      {t:'check', q:'常住与非常住人口', opts:[
+        {l:'男主人', sub_q:[{t:'radio', q:'居住状态', inline:1, opts:[{l:'常住'},{l:'不常住'}]}]},
+        {l:'女主人', sub_q:[{t:'radio', q:'居住状态', inline:1, opts:[{l:'常住'},{l:'不常住'}]}]},
+        {l:'孩子', f:{ph:'人数',unit:'人'}, sub_q:[
+          {t:'radio', q:'居住状态', inline:1, opts:[{l:'常住'},{l:'不常住'}]},
+          {t:'radio', q:'性别', inline:1, opts:[{l:'男生'},{l:'女生'},{l:'尚未出生'}]},
+          {t:'check', q:'年龄段', inline:1, opts:[{l:'0-3 岁'},{l:'3-6 岁'},{l:'6-12 岁'},{l:'12-18 岁'},{l:'18+ 岁'},{l:'尚未出生'}]}
+        ]},
+        {l:'长辈', f:{ph:'人数',unit:'人'}, sub_q:[
+          {t:'radio', q:'居住状态', inline:1, opts:[{l:'常住'},{l:'不常住'}]},
+          {t:'radio', q:'是否考虑适老化设计', opts:[
+            {l:'考虑。需落地适老化设计'},
+            {l:'考虑。预留适老化改造条件'},
+            {l:'不考虑'}
+          ]}
+        ]},
+        {l:'亲戚 / 朋友 / 保姆', f:{ph:'共几人',unit:'人'}, sub_q:[{t:'radio', q:'居住状态', inline:1, opts:[{l:'常住'},{l:'不常住'}]}]}
+      ]},
+      {t:'text', q:'宠物', rows:[{ph:'猫', unit:'只'},{ph:'狗', unit:'只（小/中/大）'},{ph:'其他'}]},
+      {t:'area', q:'一定要实现的宠物友好设计', ph:'例如：猫爬架位、宠物进出通道、喂食区、宠物洗脚池……'}
+    ]},
+    {cn:'生活方式', en:'Lifestyle', items:[
+      {t:'radio', q:'1、家庭作息是否统一？', opts:[{l:'全家作息统一，无早晚错峰'},{l:'不统一，需做动静分区、隔音等避让设计'}]},
+      {t:'radio', q:'2、居家状态', opts:[{l:'在家居多'},{l:'在外居多'},{l:'各占一半'}]},
+      {t:'radio', q:'3、是否有居家办公、学习的需求？', opts:[{l:'无'},{l:'经常'},{l:'日常'},{l:'需要单独设置办公、学习的房间'},{l:'不用单独设置房间，有桌子就行'}]},
+      {t:'radio', q:'1、是否经常有户外活动？', opts:[{l:'无'},{l:'偶尔'},{l:'经常'},{l:'日常'}]},
+      {t:'radio', q:'2、是否需要考虑户外用品收纳与展示？', opts:[{l:'物品较少，不用考虑单独收纳'},{l:'只用考虑收纳，不考虑展示'},{l:'收纳、展示都要考虑'}]},
+      {t:'check', q:'3、需要考虑收纳的户外用具', opts:[{l:'户外露营装备（帐篷、露营车等）'},{l:'儿童车'},{l:'户外运动·大型装备（自行车、滑雪套装、高尔夫等）'},{l:'户外运动·小型装备（网球、飞盘、轮滑等）'},{l:'其他', f:{ph:'请说明'}}]},
+      {t:'check', q:'4、需要考虑展示的户外用具', opts:[{l:'自行车'},{l:'滑雪板'},{l:'冲浪板'},{l:'球拍'},{l:'高尔夫'},{l:'其他', f:{ph:'请说明'}}]},
+      {t:'radio', q:'1、差旅频率', opts:[{l:'偶尔'},{l:'日常'}]},
+      {t:'radio', q:'2、是否考虑行李箱集中收纳区？', opts:[{l:'不用专门考虑'},{l:'需要做专门的收纳规划'}]},
+      {t:'radio', q:'3、全家行李箱数量', opts:[{l:'1-3 个'},{l:'3-5 个'},{l:'5 个以上'}]},
+      {t:'radio', q:'1、是否有民俗风水的讲究与避讳？', opts:[{l:'无讲究'},{l:'简单注意，图个吉利'},{l:'有讲究，会请风水师会审方案'}]},
+      {t:'radio', q:'2、是否考虑设置神龛、佛像供奉位？', opts:[{l:'不需要'},{l:'需要', sub_q:[
+        {t:'radio', q:'供奉位是否需要单独设置房间或区域', opts:[{l:'单独设置房间'},{l:'有独立区域就行'}]},
+        {t:'check', q:'供奉位是否有摆放禁忌？', opts:[{l:'无特殊禁忌'},{l:'忌卧室、厕所、厨房、房梁下'},{l:'忌正对门窗'},{l:'忌背后无墙'},{l:'忌电器旁'},{l:'有严格方位、朝向要求', f:{ph:'请说明'}}]}
+      ]}]}
+    ]},
+    {cn:'机电规划', en:'MEP Planning', note:'如暂未确定，可勾选「暂未确定，需设计师专业建议后再定」，或直接点 ? 标记面谈确认。', items:[
+      {t:'check', q:'1、空调机型意向', opts:[{l:'中央空调'},{l:'立式柜机'},{l:'挂机'},{l:'暂未确定。需设计师专业建议后再定'}]},
+      {t:'radio', q:'2、是否考虑地暖？', opts:[{l:'考虑'},{l:'不考虑'},{l:'暂未确定。需设计师专业建议后再定'}]},
+      {t:'radio', q:'3、是否考虑新风？', opts:[{l:'考虑'},{l:'不考虑'},{l:'暂未确定。需设计师专业建议后再定'}]},
+      {t:'radio', q:'1、是否考虑中央净水、中央软水设备？', opts:[{l:'考虑'},{l:'不考虑'},{l:'暂未确定。需设计师专业建议后再定'}]},
+      {t:'radio', q:'2、热水器意向', opts:[{l:'燃气热水器'},{l:'电热水器'},{l:'空气能热水器'},{l:'暂未确定。需设计师专业建议后再定'}]},
+      {t:'radio', q:'1、是否考虑全屋 Wi-Fi 覆盖？', opts:[{l:'考虑'},{l:'不考虑'},{l:'暂未确定。需设计师专业建议后再定'}]},
+      {t:'radio', q:'2、是否有高速网络专业需求？', opts:[{l:'无。日常追剧上网够用即可'},{l:'有。需考虑电竞 / 炒股 / 直播等高速网络需求'},{l:'暂未确定。需设计师专业建议后再定'}]},
+      {t:'radio', q:'1、是否考虑智能家居设备？', opts:[{l:'考虑'},{l:'不考虑'},{l:'暂未确定。需设计师专业建议后再定'}]},
+      {t:'check', q:'2、智能安防配置', opts:[{l:'智能门锁'},{l:'烟雾报警'},{l:'摔倒检测'},{l:'监控摄像'},{l:'门窗异动报警'}]},
+      {t:'check', q:'3、智能设备点位预留', opts:[{l:'电动窗帘 / 百叶'},{l:'智能马桶'},{l:'智能晾衣架'},{l:'智能灯具（零火线预留）'},{l:'扫地机器人'},{l:'拖地机'},{l:'拖地机器人（上下水预留）'}]},
+      {t:'radio', q:'4、是否考虑智能场景联动（离家、归家、睡眠等模式）？', opts:[{l:'考虑'},{l:'不考虑'},{l:'暂未确定。需设计师专业建议后再定'}]}
+    ]}
+  ]
+});
+</script>
+
+<script>
+/* ============ 02 空间功能 ============ */
+DATA.push({
+  no:'02', cls:'c-02', cn:'空间功能', en:'Space Function',
+  lead:'家的功能，从来不是由房间名字决定的，而是由您的生活方式所定义。本章节会梳理您与家人的日常居家习惯和空间需求。我们将从真实的生活场景里，找到空间该有的功能答案——让空间的每一处功能，都刚好回应您的日常。',
+  groups:[
+    {cn:'玄关', en:'Foyer', note:'<em>默认配置</em>：换鞋区（鞋柜+换鞋凳）、衣帽区、临时置物区（拆快递+购物袋不落地）；如有条件还会考虑外出物品收纳区（防止儿童车、行李箱、露营装备等外出物品的灰尘进入室内）。<b>若不需要，请取消勾选。</b>',
+     defitem:{t:'check', q:'默认配置确认', def:true, opts:[{l:'换鞋区（鞋柜 + 换鞋凳）'},{l:'衣帽区'},{l:'临时置物区（拆快递 + 购物袋不落地）'},{l:'外出物品收纳区（如条件允许）'}]},
+     items:[
+      {t:'radio', q:'1、现在的鞋柜是否够用？是否需要增加或减少容积？', opts:[{l:'够用'},{l:'不够'},{l:'多了'}]},
+      {t:'text', q:'2、现在鞋柜容积（新房鞋柜容量 = 现有容量 × 系数。臂展 ≈ 身高，预估即可）', rows:[{ph:'长度',unit:'m'},{ph:'高度',unit:'m'},{ph:'目标系数',unit:'×'}]},
+      {t:'radio', q:'鞋的摆放方式', opts:[{l:'平放'},{l:'斜放'}]},
+      {t:'radio', q:'3、家庭成员脚码是否有超过 42 码？是否需要加深鞋柜？', opts:[{l:'没有。正常鞋柜深度即可'},{l:'有。现在的鞋柜就是关不上门，需要加深鞋柜'}]},
+      {t:'radio', q:'4、是否接受在玄关设置洗手池？', opts:[{l:'不接受'},{l:'接受'}]}
+    ]},
+    {cn:'厨房', en:'Kitchen', note:'<em>默认配置</em>：食材储藏区（除冰箱，含常温储藏）、清洗区、切菜区、烹饪区、装盘区；并检查<em>做饭动线</em>：取 → 洗 → 切 → 炒 → 盛，确保舒适备餐体验。<b>若不需要，请取消勾选。</b>',
+     defitem:{t:'check', q:'默认配置确认', def:true, opts:[{l:'食材储藏区（除冰箱，含常温储藏）'},{l:'清洗区'},{l:'切菜区'},{l:'烹饪区'},{l:'装盘区'},{l:'做饭动线检查：取→洗→切→炒→盛'}]},
+     items:[
+      {t:'radio', q:'1、是否接受开放式厨房？', opts:[{l:'必须要'},{l:'如果有条件，可以规划'},{l:'半开放。可开可闭'},{l:'不考虑'}]},
+      {t:'radio', q:'2、是否考虑岛台？', opts:[{l:'必须要'},{l:'如果有条件，可以规划'},{l:'不考虑'}]},
+      {t:'text', q:'3、主要下厨的家庭人员是谁？身高多少？（确定最舒适的台面高度，避免长期弯腰疼痛）', rows:[{ph:'大厨是谁'},{ph:'身高',unit:'cm'}]},
+      {t:'radio', q:'4、是否经常在家做饭？', opts:[{l:'每天'},{l:'仅周末'},{l:'很少'},{l:'不做饭'},{l:'仅早餐'}]},
+      {t:'radio', q:'5、是否喜欢中式爆炒？', opts:[{l:'经常'},{l:'偶尔'},{l:'很少'},{l:'从不'}]},
+      {t:'check', q:'6、计划配置哪些嵌入式厨电？', opts:[{l:'集成灶'},{l:'嵌入式蒸箱'},{l:'嵌入式烤箱'},{l:'嵌入式蒸烤箱'},{l:'嵌入式微波炉'},{l:'暖碟机'},{l:'嵌入式洗碗机'},{l:'嵌入式消毒柜'},{l:'嵌入式冰箱'}]},
+      {t:'radio', q:'7、小型厨电数量是否偏多？是否需要重点考虑小型厨电的收纳与使用？', opts:[{l:'需要考虑'},{l:'不多。不用额外考虑'}]},
+      {t:'check', q:'8、家里计划或已有的小厨电有（确定小家电区的大小、动线、收纳等问题）', opts:[{l:'电饭煲'},{l:'微波炉'},{l:'台式烤箱'},{l:'空气炸锅'},{l:'电压力锅'},{l:'低温料理机'},{l:'面包机 / 多士炉'},{l:'三明治机'},{l:'榨汁机 / 破壁机'},{l:'料理机'},{l:'电磁炉 / 电火锅'},{l:'电陶炉'},{l:'多功能料理锅'},{l:'台式消毒柜'},{l:'台式洗碗机'},{l:'其他', f:{ph:'请说明'}}]}
+    ]},
+    {cn:'餐厅', en:'Dining Room', items:[
+      {t:'radio', q:'1、日常就餐人数', opts:[{l:'1-2 人'},{l:'3-6 人'},{l:'6 人以上'}]},
+      {t:'radio', q:'2、在家是否有亲友聚餐、社交宴请的需求？', opts:[{l:'几乎没有'},{l:'偶尔在家聚餐，仅限至亲家人'},{l:'亲友经常在家聚餐'},{l:'有正式社交宴请需求'}]},
+      {t:'radio', q:'3、餐桌是否有圆桌、方桌、长条桌的偏好？', opts:[{l:'没有'},{l:'倾向圆桌'},{l:'倾向方桌'},{l:'倾向长条桌'}]}
+    ]},
+    {cn:'水吧', en:'Water Bar', note:'<em>默认配置</em>：取水烧水区、茶咖器具收纳区、饮品零食囤放区、家庭药品收纳区；并检查<em>饮水动线</em>：取水 → 烧水 → 冲泡，规避「客厅饮水 → 厨房取水 → 餐边柜烧水」的绕路问题。<b>若不需要，请取消勾选。</b>',
+     defitem:{t:'check', q:'默认配置确认', def:true, opts:[{l:'取水烧水区'},{l:'茶咖器具收纳区'},{l:'饮品零食囤放区'},{l:'家庭药品收纳区'},{l:'饮水动线检查：取水→烧水→冲泡'}]},
+     items:[
+      {t:'check', q:'1、日常饮水习惯', opts:[{l:'纯净水'},{l:'开水'},{l:'茶'},{l:'咖啡'},{l:'饮料'}]},
+      {t:'check', q:'2、饮水设备规划', opts:[{l:'管线机（接自来水，需搭配净水机）'},{l:'直饮机（桶装矿泉水）'},{l:'即热式饮水机（台式带水箱，手动加水）'}]},
+      {t:'radio', q:'3、饮茶习惯', opts:[{l:'简易泡茶，无需茶台'},{l:'功夫茶，需要茶台'},{l:'养生茶（煮花茶 / 果茶等）'}]},
+      {t:'check', q:'4、饮茶配置规划', opts:[{l:'无需求'},{l:'桌面小型茶盘，灵活移位'},{l:'预留独立茶台'},{l:'配置茶吧机'},{l:'配置养生壶'}]},
+      {t:'check', q:'5、咖啡配置规划', opts:[{l:'无需求'},{l:'全自动咖啡机'},{l:'半自动咖啡机'},{l:'胶囊咖啡机'},{l:'美式滴滤'},{l:'速溶'}]},
+      {t:'radio', q:'6、饮品 & 零食囤放习惯', opts:[{l:'随买随用，无需专门收纳空间'},{l:'囤放常备饮料零食，常规柜体收纳即可'},{l:'喜欢大量囤放，需要专属大容量储藏区'}]},
+      {t:'check', q:'7、有自制饮品需求', opts:[{l:'需预留操作台面'},{l:'饮料冷藏柜'},{l:'小冰吧'}]},
+      {t:'radio', q:'8、酒类储藏与饮用需求', opts:[{l:'无饮酒、藏酒习惯，无需预留酒品收纳区'},{l:'酒水数量较多，需要专属展示酒格与储藏区'},{l:'少量常备酒水，常规酒格收纳即可'},{l:'有藏酒品质需求，需预留恒温酒柜摆放位及电位'}]},
+      {t:'radio', q:'9、水吧收纳展示偏好', opts:[{l:'全封闭收纳（器具杯具酒品全部隐藏，整洁防尘）'},{l:'部分开放展示（常用杯具、精品茶咖器具、酒品做局部陈列）'},{l:'需要独立展示区（陈列展示收藏的杯具、酒品等）'}]}
+    ]}
+  ]
+});
+</script>
+
+<script>
+/* ============ 02 空间功能（续：卧室 / 家政 / 卫浴 / 客厅 / 阳台 / 庭院） ============ */
+var EXT02 = [
+  {cn:'主卧', en:'Master Bedroom', items:[
+    {t:'radio', q:'1、睡眠敏感度', opts:[{l:'不敏感'},{l:'敏感。浅眠易醒，怕光怕吵。需加强遮光和隔音处理'}]},
+    {t:'radio', q:'2、现在的衣柜是否够用？是否需要增加或减少容积？', opts:[{l:'够用'},{l:'不够'},{l:'多了'}]},
+    {t:'text', q:'3、衣柜容积规划（新衣柜容量 = 现有容量 × 系数。床长约 2m，估算即可）', rows:[{ph:'长度',unit:'m'},{ph:'系数',unit:'×'}]},
+    {t:'radio', q:'4、次净衣区收纳规划', opts:[{l:'需要'},{l:'不需要'}]},
+    {t:'radio', q:'5、梳妆规划', opts:[{l:'有美妆、护肤、饰品收纳需求，需独立规划梳妆功能区'},{l:'有梳妆台即可'},{l:'无'}]},
+    {t:'radio', q:'6、影音休闲规划', opts:[{l:'电视'},{l:'投影'},{l:'无'}]},
+    {t:'check', q:'7、重要文件 / 贵重物品收纳规划', opts:[{l:'保险箱'},{l:'隐藏收纳位'},{l:'无'}]}
+  ]},
+  {cn:'孩子房 1', en:"Kid's Room 1", items:[
+    {t:'radio', q:'1、床型布局偏好', opts:[{l:'单人床'},{l:'双人床'},{l:'树屋床'},{l:'高低床'},{l:'游乐床'}]},
+    {t:'radio', q:'2、现在的衣柜是否够用？是否需要增加或减少容积？', opts:[{l:'够用'},{l:'不够'},{l:'多了'}]},
+    {t:'text', q:'3、衣柜容积规划（新衣柜容量 = 现有容量 × 系数。床长约 2m，估算即可）', rows:[{ph:'长度',unit:'m'},{ph:'系数',unit:'×'}]},
+    {t:'radio', q:'4、次净衣区收纳规划', opts:[{l:'需要'},{l:'不需要'}]},
+    {t:'radio', q:'5、学习与阅读规划', opts:[{l:'考虑'},{l:'不考虑'}]}
+  ]},
+  {cn:'孩子房 2', en:"Kid's Room 2", items:[
+    {t:'radio', q:'1、床型布局偏好', opts:[{l:'单人床'},{l:'双人床'},{l:'树屋床'},{l:'高低床'},{l:'游乐床'}]},
+    {t:'radio', q:'2、现在的衣柜是否够用？是否需要增加或减少容积？', opts:[{l:'够用'},{l:'不够'},{l:'多了'}]},
+    {t:'text', q:'3、衣柜容积规划（新衣柜容量 = 现有容量 × 系数。床长约 2m，估算即可）', rows:[{ph:'长度',unit:'m'},{ph:'系数',unit:'×'}]},
+    {t:'radio', q:'4、次净衣区收纳规划', opts:[{l:'需要'},{l:'不需要'}]},
+    {t:'radio', q:'5、学习与阅读规划', opts:[{l:'考虑'},{l:'不考虑'}]}
+  ]},
+  {cn:'孩子房 3', en:"Kid's Room 3", items:[
+    {t:'radio', q:'1、床型布局偏好', opts:[{l:'单人床'},{l:'双人床'},{l:'树屋床'},{l:'高低床'},{l:'游乐床'}]},
+    {t:'radio', q:'2、现在的衣柜是否够用？是否需要增加或减少容积？', opts:[{l:'够用'},{l:'不够'},{l:'多了'}]},
+    {t:'text', q:'3、衣柜容积规划（新衣柜容量 = 现有容量 × 系数。床长约 2m，估算即可）', rows:[{ph:'长度',unit:'m'},{ph:'系数',unit:'×'}]},
+    {t:'radio', q:'4、次净衣区收纳规划', opts:[{l:'需要'},{l:'不需要'}]},
+    {t:'radio', q:'5、学习与阅读规划', opts:[{l:'考虑'},{l:'不考虑'}]}
+  ]},
+  {cn:'长辈房', en:"Elder's Room", items:[
+    {t:'radio', q:'1、睡眠方式', opts:[{l:'夫妻同床休息'},{l:'作息差异大，需要分床睡布局'},{l:'互相干扰明显，有分房居住意向'}]},
+    {t:'radio', q:'2、睡眠与起夜习惯', opts:[{l:'作息规律、起夜少'},{l:'起夜频繁，需预留夜间感应灯光'},{l:'浅眠怕光怕吵，需优化隔音与基础避光'}]},
+    {t:'radio', q:'3、现在的衣柜是否够用？是否需要增加或减少容积？', opts:[{l:'够用'},{l:'不够'},{l:'多了'}]},
+    {t:'text', q:'4、衣柜容积规划（新衣柜容量 = 现有容量 × 系数。床长约 2m，估算即可）', rows:[{ph:'长度',unit:'m'},{ph:'系数',unit:'×'}]},
+    {t:'radio', q:'5、次净衣区收纳规划', opts:[{l:'需要'},{l:'不需要'}]},
+    {t:'check', q:'6、个人起居 & 休闲娱乐规划', opts:[{l:'饮水区'},{l:'电视'},{l:'书桌'},{l:'休闲区（静坐、晒太阳、看书看报等）'},{l:'药品收纳（常温 / 冷藏）'}]}
+  ]},
+  {cn:'客房', en:'Guest Room', items:[
+    {t:'radio', q:'1、客房规划', opts:[{l:'单独房间'},{l:'榻榻米'},{l:'折叠隐藏床'}]}
+  ]},
+  {cn:'家政间', en:'Utility Room', note:'<em>默认配置</em>：脏衣区、手洗区、机洗区、晾晒区、熨烫区、清洁工具区、污水区、清洁用品收纳区、工具收纳区（梯子 / 工具箱等）、季节性物品收纳（风扇 / 暖气）；并对<em>洗衣动线</em>「脏衣篓 → 洗 → 晾/烘 → 熨 → 叠 → 收」进行检查，确保家务的舒适度。<b>若不需要，请取消勾选。</b>',
+   defitem:{t:'check', q:'默认配置确认', def:true, opts:[{l:'脏衣区'},{l:'手洗区'},{l:'机洗区'},{l:'晾晒区'},{l:'熨烫区'},{l:'清洁工具区'},{l:'污水区'},{l:'清洁用品收纳区'},{l:'工具收纳区（梯子 / 工具箱等）'},{l:'季节性物品收纳（风扇 / 暖气）'},{l:'洗衣动线检查：脏衣篓→洗→晾/烘→熨→叠→收'}]},
+   items:[
+    {t:'check', q:'1、洗衣电器规划', opts:[{l:'波轮洗衣机'},{l:'滚筒洗衣机'},{l:'烘干机'},{l:'洗烘一体机'},{l:'小内衣机'}]},
+    {t:'radio', q:'2、除已预留点位的智能清扫设备外，是否还需考虑手动清洁工具？', opts:[{l:'是。保留扫把 / 簸箕 / 拖把等清洁工具'},{l:'否'}]},
+    {t:'radio', q:'3、现在的家政收纳空间是否够用？是否需要增加或减少容积？', opts:[{l:'够用'},{l:'不够'},{l:'多了'}]},
+    {t:'text', q:'4、现在家政间收纳容积（新家政间容量 = 现有容量 × 系数。展开臂长 ≈ 身高，预估即可）', rows:[{ph:'长度',unit:'m'},{ph:'高度',unit:'m'},{ph:'目标系数',unit:'×'}]}
+  ]},
+  {cn:'卫生间', en:'Bathroom', note:'<em>默认配置</em>：洗漱用品收纳区、卫浴用品收纳区、清洁用品收纳区（洁厕液等）、护肤区、电器插座预留。<b>若不需要，请取消勾选。</b>',
+   defitem:{t:'check', q:'默认配置确认', def:true, opts:[{l:'洗漱用品收纳区'},{l:'卫浴用品收纳区'},{l:'清洁用品收纳区（洁厕液等）'},{l:'护肤区'},{l:'电器插座预留'}]},
+   items:[
+    {t:'text', q:'1、目前的卫生间数量', rows:[{ph:'公共卫生间',unit:'个'},{ph:'主卧卫生间',unit:'个'},{ph:'次卧卫生间',unit:'个'}]},
+    {t:'radio', q:'2、目前的卫生间数量是否满足日常使用？', opts:[
+      {l:'满足'},
+      {l:'不满足，需要增加卫生间', sub_q:[{t:'text', q:'需增加数量', rows:[{ph:'个'}]},{t:'area', q:'考虑功能分离，提高使用效率（请描述）', rowsN:2, ph:'例如：干湿分离、马桶与淋浴独立、洗漱区外移……'}]},
+      {l:'没想好。需与设计师进一步沟通确认'}
+    ]},
+    {t:'radio', q:'3、家庭成员是否有泡脚习惯（确定收纳）', opts:[{l:'没有'},{l:'偶尔'},{l:'经常'},{l:'日常'}]},
+    {t:'check', q:'公卫 · 洁具规划', opts:[{l:'马桶'},{l:'蹲便器'},{l:'小便池'},{l:'马桶冲洗喷枪'},{l:'马桶刷'}]},
+    {t:'check', q:'公卫 · 沐浴规划', opts:[{l:'淋浴'},{l:'浴缸'}]},
+    {t:'check', q:'主卫 · 洁具规划', opts:[{l:'马桶'},{l:'蹲便器'},{l:'小便池'},{l:'马桶冲洗喷枪'},{l:'马桶刷'}]},
+    {t:'check', q:'主卫 · 沐浴规划', opts:[{l:'淋浴'},{l:'浴缸'}]},
+    {t:'check', q:'次卫 · 洁具规划', opts:[{l:'马桶'},{l:'蹲便器'},{l:'小便池'},{l:'马桶冲洗喷枪'},{l:'马桶刷'}]},
+    {t:'check', q:'次卫 · 沐浴规划', opts:[{l:'淋浴'},{l:'浴缸'}]}
+  ]},
+  {cn:'客厅', en:'Living Room', items:[
+    {t:'check', q:'1、是否接受没有电视，或不以电视为中心的客厅设计，甚至不要沙发、用只有大长桌的家庭活动中心取代传统客厅？', opts:[{l:'可以接受'},{l:'可以不要电视'},{l:'可以不以电视为中心'},{l:'可以不要沙发'},{l:'不接受'}]},
+    {t:'check', q:'2、视听设备规划', opts:[{l:'液晶电视'},{l:'激光电视'},{l:'投影'}]},
+    {t:'radio', q:'3、壁炉造型偏好', opts:[{l:'不考虑'},{l:'考虑'}]}
+  ]},
+  {cn:'阳台', en:'Balcony', items:[
+    {t:'check', q:'1、阳台功能规划', opts:[{l:'洗衣晾晒'},{l:'办公'},{l:'健身'},{l:'绿植'},{l:'宠物'},{l:'亲子休闲'},{l:'增强收纳'},{l:'其他', f:{ph:'请说明'}}]},
+    {t:'radio', q:'2、是否考虑封窗', opts:[{l:'考虑'},{l:'不考虑'}]}
+  ]},
+  {cn:'花园 / 庭院', en:'Garden', items:[
+    {t:'radio', q:'1、花园庭院的整体感觉', opts:[{l:'简约干净（少量造型植物，低维护）'},{l:'精致园艺（花境搭配，色彩丰富）'},{l:'自然野趣（花草自由生长，四季变化）'},{l:'禅意静谧（砂石 + 苔藓 + 造型松，极简克制）'}]},
+    {t:'radio', q:'2、绿化养护意愿', opts:[{l:'越省事越好'},{l:'适度打理'},{l:'享受园艺，愿意投入时间'}]},
+    {t:'check', q:'3、花园功能规划', opts:[{l:'休闲喝茶'},{l:'户外健身'},{l:'静坐放空'},{l:'亲子户外'},{l:'绿植园艺'},{l:'户外烧烤'},{l:'种花种菜'},{l:'户外聚餐'}]},
+    {t:'text', q:'4、植被偏好：是否有特别想种的植物？', rows:[{ph:'否，设计师统筹规划 / 有，请写出', w:'100%'}]},
+    {t:'check', q:'山石偏好', opts:[{l:'景石'},{l:'假山'},{l:'枯山水'},{l:'无'},{l:'其他', f:{ph:'请说明'}}]},
+    {t:'check', q:'水景偏好', opts:[{l:'鱼池'},{l:'阶梯叠水'},{l:'喷泉'},{l:'水流墙 / 瀑布'},{l:'流水'},{l:'无'},{l:'其他', f:{ph:'请说明'}}]},
+    {t:'check', q:'5、构筑物规划', opts:[{l:'平台'},{l:'步道'},{l:'阳光房'},{l:'花架 / 廊架'},{l:'亭子'},{l:'其他', f:{ph:'请说明'}}]},
+    {t:'radio', q:'6、围合规划', opts:[{l:'开放式（无围挡）'},{l:'半开放（矮墙 / 绿篱 / 局部围挡）'},{l:'封闭式（高墙 / 全围挡）'}]}
+  ]},
+  {cn:'其他空间', en:'Other', items:[
+    {t:'check', q:'1、除以上空间，还需要哪些功能房间或者功能区？', opts:[{l:'储藏室'},{l:'保姆间'},{l:'书房'},{l:'家庭办公'},{l:'电竞房'},{l:'茶室'},{l:'家庭影院'},{l:'棋牌室'},{l:'健身房'},{l:'瑜伽室'},{l:'琴房'},{l:'收藏室'},{l:'其他', f:{ph:'请说明'}}]}
+  ]}
+];
+DATA[DATA.length-1].groups = DATA[DATA.length-1].groups.concat(EXT02);
+
+/* ============ 03 审美倾向 ============ */
+DATA.push({
+  no:'03', cls:'c-03', cn:'审美倾向', en:'Aesthetic Preference',
+  lead:'家的风格，从来不是跟风的潮流标签，而是您审美的自然表达。本章节会梳理您对色调、造型、材质、比例、光影的偏好。我们将从您喜欢的细节里，找到家该有的气质答案。',
+  groups:[
+    {cn:'开始前', en:'Before We Start', note:'您不用提前想清楚「我想要什么风格」。我们的方式是：<em>先看图，再聊</em>——从您喜欢的细节里找到方向。如果您已经有喜欢的图，请提前发给我们，让沟通更加高效；如果没有，没关系，面谈时我们会用图引导您。',
+     items:[
+      {t:'area', q:'喜欢的参考图', rowsN:3, ph:'请提供您喜欢的图片。不限数量，不限类型——任何让您「想多看一眼」的画面都算：空间、物件、风景、穿搭、艺术品、旅行照片……您喜欢的东西，就是最好的线索。（可描述图的内容，或注明已发送）'},
+      {t:'area', q:'不喜欢的参考图', rowsN:3, ph:'如果有，您也可以提供您不喜欢的图片。不限数量，不限类型——任何让您「不想住进去」的画面、颜色、材质、氛围都可以。知道自己不要什么，能帮我们更精准地把握设计方向。'},
+      {t:'area', q:'您偏爱的色调 / 材质 / 氛围（选填）', rowsN:2, ph:'例如：整体偏暖、喜欢木饰面与微水泥、不喜欢高光、希望光线柔和……'}
+    ]},
+    {cn:'收藏与展示', en:'Collection & Display', items:[
+      {t:'check', q:'是否有需要展示的物品？', opts:[{l:'照片 / 成长记录'},{l:'旅行纪念品'},{l:'奖牌'},{l:'包'},{l:'手办'},{l:'雕塑 / 摆件'},{l:'字画'},{l:'书籍'},{l:'艺术品'},{l:'藏酒'},{l:'乐器'},{l:'绿植 / 花艺'},{l:'其他', f:{ph:'请说明'}}]},
+      {t:'area', q:'展示需求补充说明', rowsN:2, ph:'例如：需要整面展示书墙、手办需防尘玻璃柜、字画需要重点照明……'}
+    ]},
+    {cn:'预选或锁定家具', en:'Selected Furniture', items:[
+      {t:'area', q:'是否有已经预选或已锁定的家具？如果有，请提供相关图片。', rowsN:2, ph:'品牌 / 型号 / 尺寸 / 是否已下单……'}
+    ]}
+  ]
+});
+
+/* ============ 04 财务 ============ */
+DATA.push({
+  no:'04', cls:'c-04', cn:'财务', en:'Renovation Budget',
+  lead:'住宅设计的预算，从来不是单一的静态数字，而是全程可控的落地管理。本章节梳理机电、主材、施工、家具等板块的价值排序，搭建清晰的规划与执行体系——让每一步推进都有章法、每一笔支出都可掌控，最终让设计构想完整兑现。',
+  groups:[
+    {cn:'开始前', en:'Before We Start', note:'如果您已有明确预算，直接填写即可。如果还不确定——这很正常，大多数业主第一次都说不准。我们会在面谈中帮您建立预算框架，根据您的需求推导出合理的投入范围。<br><br><em>预算推进方式：</em>面谈了解预算构成 → 确定预算范围（±30%）→ 确定平面方案、确定粗预算（±20%）→ 机电 + 主材 + 家具预选、推进预算（±10%）→ 效果图确定 → 确定施工图和施工方案、精算预算（±5%）。',
+     items:[
+      {t:'radio', q:'预算状态', opts:[{l:'已有明确预算范围'},{l:'还没有概念，希望在面谈中一起梳理'}]},
+      {t:'text', q:'装修总预算为', rows:[{ph:'金额',unit:'万元左右'}]},
+      {t:'area', q:'预算分配倾向 / 更愿意在哪些地方投入（选填）', rowsN:2, ph:'例如：机电和隐蔽工程不省、家具可以先用旧的、厨房愿意重点投入……'}
+    ]}
+  ]
+});
+</script>
+
+<script>
+/* ============ 渲染引擎 ============ */
+var ASK = {};   // 待沟通：id -> 疑问文本
+
+function el(tag, cls, html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+
+function buildOpt(item, oi, o, id, type){
+  var oid = id+'-'+oi;
+  var lab = el('label','opt'+(o.defchecked?' def':''));
+  var inp = document.createElement('input');
+  inp.type = type; inp.name = id; inp.id = oid;
+  if(o.defchecked) inp.checked = true;
+  var box = el('span','lb', o.l + (o.sub? '<span class="sub">'+o.sub+'</span>' : ''));
+  lab.appendChild(inp); lab.appendChild(box);
+  if(o.f){
+    var f = el('span','field');
+    var t = document.createElement('input');
+    t.type='text'; t.placeholder = o.f.ph||''; t.id = oid+'-t';
+    t.oninput = save;
+    f.appendChild(t);
+    if(o.f.unit) f.appendChild(el('span','unit',o.f.unit));
+    box.appendChild(f);
+  }
+  var holder = el('div');
+  holder.appendChild(lab);
+  var subBox = null;
+  if(o.sub_q && o.sub_q.length){
+    subBox = el('div','sub-q');
+    o.sub_q.forEach(function(s,si){ subBox.appendChild(buildItem(s, oid+'-s'+si)); });
+    holder.appendChild(subBox);
+  }
+  function sync(){
+    if(type==='radio'){
+      var w = holder.parentNode;
+      if(w) w.querySelectorAll('.opt').forEach(function(x){x.classList.remove('checked')});
+    }
+    lab.classList.toggle('checked', inp.checked);
+    if(subBox) subBox.style.opacity = inp.checked ? '1' : '.5';
+  }
+  inp.onchange = function(){ sync(); save(); upd(); };
+  sync();
+  return holder;
+}
+
+function buildItem(it, id){
+  var box = el('div','item');
+  var head = el('div','q');
+  if(it.n!=null) head.appendChild(el('span','qi', it.n+'、'));
+  head.appendChild(el('span','qt', it.q||''));
+  var ab = el('span','askbtn no-print','?');
+  ab.title = '标记：需与设计师沟通确认';
+  ab.dataset.id = id; ab.dataset.q = it.q||'';
+  ab.onclick = function(){
+    var cur = ASK[id];
+    if(cur!=null && cur!==''){
+      delete ASK[id]; ab.classList.remove('on'); ab.textContent='?';
+    }else{
+      var v = prompt('标记「需与设计师沟通确认」\n\n'+(it.q||'')+'\n\n可写下你的疑问（也可留空，面谈时再聊）：', '');
+      if(v===null) return;
+      ASK[id] = v; ab.classList.add('on'); ab.textContent='!';
+    }
+    save(); upd();
+  };
+  head.appendChild(ab);
+  box.appendChild(head);
+
+  if(it.note) box.appendChild(el('div','g-note', it.note));
+
+  if(it.t==='text'){
+    var row = el('div','f-row');
+    (it.rows||[]).forEach(function(r,ri){
+      var f = el('span','field');
+      var t = document.createElement('input');
+      t.type='text'; t.placeholder=r.ph||''; t.id=id+'-t'+ri; t.style.width = r.w||'120px';
+      t.oninput = save;
+      f.appendChild(t);
+      if(r.unit) f.appendChild(el('span','unit',r.unit));
+      row.appendChild(f);
+    });
+    box.appendChild(row);
+  }
+  else if(it.t==='area'){
+    var ta = document.createElement('textarea');
+    ta.rows = it.rowsN||2; ta.placeholder = it.ph||''; ta.id = id+'-a';
+    ta.oninput = save;
+    box.appendChild(el('div','other')).appendChild(ta);
+  }
+  else{
+    var wrap = el('div','opts');
+    var type = it.t==='radio' ? 'radio' : 'checkbox';
+    var list = (it.opts||[]).slice();
+    if(it.def) list.forEach(function(o){ o.defchecked = true; });
+    list.forEach(function(o,oi){ wrap.appendChild(buildOpt(it, oi, o, id, type)); });
+    box.appendChild(wrap);
+  }
+  return box;
+}
+
+function buildGroup(g, gi, secIdx){
+  var idBase = 's'+secIdx+'g'+gi;
+  var box = el('div','group');
+  var h = el('div','g-head');
+  h.appendChild(el('div','g-cn', g.cn));
+  h.appendChild(el('div','g-en', g.en));
+  box.appendChild(h);
+  if(g.note) box.appendChild(el('div','g-note', g.note));
+  if(g.defitem) box.appendChild(buildItem(g.defitem, idBase+'-def'));
+  (g.items||[]).forEach(function(it,ii){ box.appendChild(buildItem(it, idBase+'-i'+ii)); });
+  var ot = el('div','item other');
+  var hd = el('div','q'); hd.appendChild(el('span','qt','若有未提及需求，或需与设计师沟通确认的事项，请告知：'));
+  ot.appendChild(hd);
+  var ta = document.createElement('textarea');
+  ta.rows=2; ta.placeholder='选填'; ta.id = idBase+'-other'; ta.oninput=save;
+  ot.appendChild(ta);
+  box.appendChild(ot);
+  return box;
+}
+
+function render(){
+  var form = document.getElementById('form');
+  var nav  = document.getElementById('nav');
+  DATA.forEach(function(sec, si){
+    var s = el('section','section '+(sec.cls||''));
+    s.id = 'sec-'+sec.no;
+    var h = el('div','sec-head');
+    h.appendChild(el('div','sec-no', sec.no));
+    h.appendChild(el('div','sec-title', sec.cn));
+    h.appendChild(el('div','sec-en', sec.en));
+    s.appendChild(h);
+    s.appendChild(el('div','sec-lead', sec.lead));
+    sec.groups.forEach(function(g,gi){ s.appendChild(buildGroup(g, gi, si)); });
+    form.appendChild(s);
+    var a = el('a', '', sec.no+' '+sec.cn);
+    a.href = '#sec-'+sec.no;
+    a.onclick = function(){
+      document.querySelectorAll('.nav a').forEach(function(x){x.classList.remove('active')});
+      a.classList.add('active');
+    };
+    nav.appendChild(a);
+  });
+  nav.firstChild.classList.add('active');
+}
+
+/* ---- 草稿：本地保存 / 恢复 ---- */
+var KEY = 'fudao_req_v1';
+function save(){
+  var d = {v:{}, ask:ASK};
+  document.querySelectorAll('input[id],textarea[id]').forEach(function(e){
+    if(e.type==='checkbox'||e.type==='radio') d.v[e.id] = e.checked;
+    else d.v[e.id] = e.value;
+  });
+  try{ localStorage.setItem(KEY, JSON.stringify(d)); }catch(err){}
+}
+function load(){
+  var raw = null;
+  try{ raw = localStorage.getItem(KEY); }catch(err){}
+  if(!raw) return;
+  var d = JSON.parse(raw);
+  ASK = d.ask || {};
+  Object.keys(d.v).forEach(function(id){
+    var e = document.getElementById(id);
+    if(!e) return;
+    if(e.type==='checkbox'||e.type==='radio'){ e.checked = !!d.v[id]; e.dispatchEvent(new Event('change')); }
+    else e.value = d.v[id];
+  });
+  document.querySelectorAll('.askbtn').forEach(function(b){
+    if(ASK[b.dataset.id]!=null){ b.classList.add('on'); b.textContent='!'; }
+  });
+}
+function clearAll(){
+  if(!confirm('确定清空所有已填内容吗？此操作不可恢复。')) return;
+  try{ localStorage.removeItem(KEY); }catch(err){}
+  ASK = {};
+  document.querySelectorAll('input,textarea').forEach(function(e){
+    if(e.type==='checkbox'||e.type==='radio'){ e.checked = false; e.dispatchEvent(new Event('change')); }
+    else e.value='';
+  });
+  document.querySelectorAll('.askbtn').forEach(function(b){ b.classList.remove('on'); b.textContent='?'; });
+  upd();
+}
+
+/* ---- 进度 & 待沟通清单 ---- */
+function upd(){
+  var total=0, done=0;
+  document.querySelectorAll('.item').forEach(function(it){
+    var ins = it.querySelectorAll('input[type=checkbox],input[type=radio]');
+    var txt = it.querySelectorAll('.f-row input[type=text], textarea[id]:not([id$="-other"])');
+    if(ins.length){
+      total++;
+      var any=false; it.querySelectorAll('input[type=checkbox],input[type=radio]').forEach(function(i){ if(i.checked) any=true; });
+      if(any) done++;
+    }
+    if(txt.length){
+      txt.forEach(function(t){
+        if(!t.placeholder) return;
+        if(t.id.slice(-6)==='-other') return;   // 选填的「其他需求」不计入完成度
+        total++;
+        if(t.value.trim()) done++;
+      });
+    }
+  });
+  var pct = total? Math.round(done/total*100) : 0;
+  document.getElementById('pc').textContent = pct+'%';
+  document.getElementById('barIn').style.width = pct+'%';
+
+  var list = document.getElementById('pendingList');
+  list.innerHTML = '';
+  var n = 0;
+  Object.keys(ASK).forEach(function(id){
+    var b = document.querySelector('.askbtn[data-id="'+id+'"]');
+    if(!b) return;
+    n++;
+    var p = el('div','p-item');
+    p.appendChild(el('div','p-q', '□ '+(b.dataset.q||id)));
+    if(ASK[id]) p.appendChild(el('div','', '备注：'+ASK[id]));
+    list.appendChild(p);
+  });
+  document.querySelectorAll('textarea[id$="-other"]').forEach(function(t){
+    if(t.value.trim()){
+      n++;
+      var p = el('div','p-item');
+      p.appendChild(el('div','p-q','□ '+(t.closest('.group').querySelector('.g-cn').textContent)+' — 其他需求 / 待确认'));
+      p.appendChild(el('div','', t.value.trim()));
+      list.appendChild(p);
+    }
+  });
+  if(!n) list.innerHTML = '<div class="p-item" style="color:#8a8375">暂无待沟通事项。</div>';
+}
+
+/* ================= 环境判断 ================= */
+var UA = navigator.userAgent.toLowerCase();
+var IN_WX  = /micromessenger/.test(UA);
+var IS_IOS = /iphone|ipad|ipod/.test(UA) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+var IS_SAFARI = /safari/.test(UA) && !/chrome|crios|android|micromessenger/.test(UA);
+
+function stamp(){
+  var t = new Date(), p = function(x){return (x<10?'0':'')+x};
+  document.getElementById('printTime').textContent =
+    '提交时间：'+t.getFullYear()+' 年 '+p(t.getMonth()+1)+' 月 '+p(t.getDate())+' 日';
+}
+function confirmSparse(done){
+  return parseInt(done) >= 20 || confirm('当前填写进度约 '+done+'，未填项会在 PDF 中留空。确定现在导出吗？');
+}
+
+/* ================= 浮层 ================= */
+function openModal(html){
+  document.getElementById('modal').innerHTML = html;
+  document.getElementById('mask').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('mask').classList.remove('on');
+  document.body.style.overflow='';
+}
+
+/* ================= 路径 A：系统打印（Safari / 桌面） ================= */
+function doPrint(){
+  stamp(); upd();
+  setTimeout(function(){
+    if(!confirmSparse(document.getElementById('pc').textContent)) return;
+    window.print();
+  }, 60);
+}
+
+/* ================= 路径 B：微信内直接生成 PDF ================= */
+function busy(on, msg){
+  var b = document.getElementById('busy');
+  if(!b){ b = document.createElement('div'); b.className='busy'; b.id='busy';
+    b.innerHTML='<div class="spin"></div><div id="busyMsg"></div>'; document.body.appendChild(b); }
+  document.getElementById('busyMsg').textContent = msg||'正在生成…';
+  b.classList.toggle('on', !!on);
+}
+function loadScript(urls, i){
+  i = i||0;
+  return new Promise(function(res, rej){
+    if(i>=urls.length) return rej(new Error('脚本加载失败'));
+    var s = document.createElement('script');
+    s.src = urls[i];
+    s.onload = function(){ res(); };
+    s.onerror = function(){ loadScript(urls, i+1).then(res, rej); };
+    document.head.appendChild(s);
+  });
+}
+function getLibs(){
+  if(window.html2canvas && window.jspdf) return Promise.resolve();
+  var HC = ['https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js',
+            'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'];
+  var JP = ['https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js',
+            'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
+  return loadScript(HC).then(function(){ return loadScript(JP); });
+}
+
+/* 按 group 边界智能分页：先克隆整页并做「可截图化」预处理，再按 A4 高度切页 */
+function paginate(){
+  var wrap = document.getElementById('wrap');
+  var A4W = 794, padX = 46, padTop = 40, padBottom = 40;
+  var contentW = A4W - padX*2;
+  var pageH = 1123 - padTop - padBottom;
+
+  var clone = wrap.cloneNode(true);
+  clone.id = 'printClone';
+  clone.style.cssText = 'position:absolute;left:-99999px;top:0;width:'+contentW+'px;background:#fff;'+
+                        'font-family:"PingFang SC","Microsoft YaHei",sans-serif';
+
+  /* 1. 同步表单值（cloneNode 不复制用户输入的 value / checked） */
+  var src = wrap.querySelectorAll('input,textarea');
+  var dst = clone.querySelectorAll('input,textarea');
+  for(var i=0;i<src.length;i++){
+    if(dst[i] && (src[i].type==='checkbox'||src[i].type==='radio')) dst[i].checked = src[i].checked;
+    else if(dst[i]) dst[i].value = src[i].value;
+  }
+  /* 2. 移除仅用于交互的元素 */
+  var kill = clone.querySelectorAll('.tips,.askbtn,.no-print,.nav,.dock,.mask,.wx-guide');
+  for(var k=0;k<kill.length;k++) kill[k].parentNode.removeChild(kill[k]);
+  /* 3. 勾选框换成真实字符（html2canvas 不渲染 ::after 伪元素） */
+  var labs = clone.querySelectorAll('.opt');
+  for(var L=0; L<labs.length; L++){
+    var inp = labs[L].querySelector('input');
+    if(!inp) continue;
+    var box = document.createElement('span');
+    var on = inp.checked, isRadio = (inp.type==='radio');
+    box.style.cssText = 'display:inline-block;flex:0 0 auto;width:13px;height:13px;margin:4px 9px 0 0;'+
+      'border:1.5px solid #888;background:'+(on?'#2f4f43':'#fff')+';border-radius:'+(isRadio?'50%':'3px')+
+      ';text-align:center;line-height:11px;font-size:10px;color:#fff;vertical-align:top';
+    box.textContent = on ? (isRadio?'●':'✓') : '';
+    inp.style.display = 'none';
+    labs[L].insertBefore(box, inp);
+  }
+  /* 4. textarea 换成自适应高度的 div，避免长文本被裁掉 */
+  var tas = clone.querySelectorAll('textarea');
+  for(var T=0; T<tas.length; T++){
+    var dv = document.createElement('div');
+    dv.textContent = tas[T].value;
+    dv.style.cssText = 'border:1px solid #ddd;border-radius:6px;padding:6px 8px;font-size:12px;'+
+      'line-height:1.6;min-height:30px;color:#1b1b1b;white-space:pre-wrap;word-break:break-word;margin-top:2px';
+    tas[T].parentNode.replaceChild(dv, tas[T]);
+  }
+  /* 5. 空文本输入框画一条下划线，方便业主后续手写 */
+  var tis = clone.querySelectorAll('input[type=text]');
+  for(var I=0; I<tis.length; I++){
+    tis[I].setAttribute('value', tis[I].value);
+    tis[I].style.cssText = 'display:inline-block;border:none;border-bottom:1.2px solid #c9c3b7;'+
+      'width:'+(tis[I].style.width||'110px')+';font-size:12px;background:transparent';
+  }
+  /* 6. 先给待沟通页打标记，再消除 id 冲突（顺序不能反，否则选不到 #pending） */
+  var pend = clone.querySelector('#pending');
+  if(pend) pend.classList.add('pg-pending');
+
+  var withId = clone.querySelectorAll('[id]');
+  for(var D=0; D<withId.length; D++) withId[D].removeAttribute('id');
+
+  document.body.appendChild(clone);
+
+  var nodes = [].slice.call(clone.querySelectorAll('.cover, .sec-head, .group, .pg-pending, .foot'));
+  nodes = nodes.filter(function(n){
+    var cls = n.className || '';
+    return cls.indexOf('sec-head')<0 || n.querySelector('.sec-no');
+  });
+  clone.id = 'printClone';
+  function isHead(n){ return (n.className||'').indexOf('sec-head')>=0; }
+  var pages = [], cur = [], curH = 0;
+  nodes.forEach(function(n){
+    var h = n.offsetHeight || n.getBoundingClientRect().height || 200;
+    if(cur.length && curH + h > pageH){
+      /* 不允许章节标题孤零零留在页尾，把它推到下一页 */
+      if(isHead(cur[cur.length-1]) && cur.length===1){
+        cur = []; curH = 0;
+      }else{
+        pages.push(cur.slice()); cur = []; curH = 0;
+      }
+    }
+    cur.push(n); curH += h + 8;
+  });
+  if(cur.length) pages.push(cur);
+  if(!pages.length) pages.push(nodes.slice());
+  return {clone:clone, pages:pages, width:contentW, pageTop:padTop, padLeft:padX,
+          pageH:pageH, A4W:A4W, A4H:1123};
+}
+
+function doExport(){
+  stamp(); upd();
+  save();
+  var pct = document.getElementById('pc').textContent;
+  if(!confirmSparse(pct)) return;
+
+  if(IN_WX){ makePdfInWx(); return; }
+  doPrint();
+}
+
+function makePdfInWx(){
+  busy(true, '正在加载组件…');
+  getLibs().then(function(){
+    busy(true, '正在排版生成 PDF…');
+    var P = paginate();
+    var clone = P.clone;
+    var jsPDFCtor = (window.jspdf && window.jspdf.jsPDF) ? window.jspdf.jsPDF : window.jsPDF;
+    var pdf = new jsPDFCtor({unit:'px', format:'a4', orientation:'portrait', compress:true});
+    var pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
+    var scale = pw / P.A4W;
+
+    var jobs = P.pages.map(function(nodes, i){
+      /* 只把当前页的区块放进一个临时容器，逐页截图 */
+      var box = document.createElement('div');
+      box.style.cssText = 'position:absolute;left:0;top:0;width:'+P.width+'px;background:#fff;padding:0';
+      nodes.forEach(function(n){ box.appendChild(n); });
+      clone.innerHTML = '';
+      clone.appendChild(box);
+      var h = Math.ceil(box.offsetHeight || box.getBoundingClientRect().height || P.pageH);
+      return html2canvas(clone, {
+        backgroundColor:'#ffffff', scale:2, useCORS:true, logging:false,
+        width:P.width, height:h, windowWidth:P.width, scrollX:0, scrollY:0, x:0, y:0
+      }).then(function(cv){
+        var drawW = P.width * scale, drawH = (cv.height * (P.width / cv.width)) * scale;
+        if(drawH > ph - P.pageTop*scale*2) drawH = ph - P.pageTop*scale*2;
+        if(i>0) pdf.addPage();
+        pdf.addImage(cv.toDataURL('image/jpeg', 0.92), 'JPEG',
+                     P.padLeft*scale, P.pageTop*scale, drawW, drawH);
+      });
+    });
+
+    return jobs.reduce(function(a,b){ return a.then(function(){ return b; }); }, Promise.resolve())
+      .then(function(){
+        document.body.removeChild(clone);
+        var blob = pdf.output('blob');
+        var name = '浮岛住宅设计需求清单.pdf';
+        var url = URL.createObjectURL(blob);
+        busy(false);
+        /* iOS 微信内无法直接下载，先尝试下载；再提供预览页，用户在预览页点右上角转发 */
+        try{
+          var a = document.createElement('a');
+          a.href = url; a.download = name; document.body.appendChild(a); a.click();
+          document.body.removeChild(a);
+        }catch(e){}
+        showPdfResult(url, name, blob);
+      });
+  }).catch(function(err){
+    busy(false);
+    alert('生成失败：'+err.message+'\n\n请改用 Safari 打开后导出，或直接点底部「进度码」把内容复制给设计师。');
+  });
+}
+
+function showPdfResult(url, name, blob){
+  var canPreview = /iphone|ipad|ipod|android/.test(UA) === false || IN_WX;
+  openModal(
+    '<h3>PDF 已生成</h3>'+
+    '<p>文件大小约 '+(blob.size/1024/1024).toFixed(1)+' MB。请在下方预览中点右上角 <b>···</b>，选择「用其他应用打开」或「转发给朋友 / 存储到文件」，发给设计师即可。</p>'+
+    '<div class="row"><button class="btn btn-main" onclick="window.open(\''+url+'\',\'_blank\')">打开预览</button>'+
+    '<button class="btn btn-ghost" onclick="closeModal()">关闭</button></div>'+
+    '<p style="margin-top:14px">若预览打不开，也可以点「进度码」把填写内容复制发给设计师。</p>'+
+    '<iframe class="pdfview" style="margin-top:10px" src="'+url+'#toolbar=1"></iframe>'
+  );
+  /* 直接尝试拉起预览，iOS 微信内成功率更高 */
+  setTimeout(function(){ try{ window.open(url, '_blank'); }catch(e){} }, 400);
+}
+
+/* ================= 进度码 ================= */
+function collectState(){
+  var bools = [], texts = [], els = [];
+  document.querySelectorAll('input[id],textarea[id]').forEach(function(e){
+    els.push(e);
+    if(e.type==='checkbox'||e.type==='radio') bools.push(e.checked?1:0);
+  });
+  document.querySelectorAll('input[type=text][id],textarea[id]').forEach(function(e, i){
+    if(e.value && e.value.trim()) texts.push(i+':'+encodeURIComponent(e.value.replace(/\x1f/g,' ')));
+  });
+  var hex = '';
+  for(var i=0;i<bools.length;i+=4){
+    var v=0; for(var j=0;j<4;j++) if(bools[i+j]) v |= (1<<(3-j));
+    hex += v.toString(16);
+  }
+  return {hex:hex, nb:bools.length, texts:texts, ask:ASK, els:els};
+}
+function buildCode(){
+  var s = collectState();
+  var body = 'FD1|'+s.nb+'|'+s.hex+'|'+s.texts.join('\x1e')+'|'+JSON.stringify(s.ask);
+  return body;
+}
+function applyCode(code){
+  code = (code||'').trim();
+  if(!code) return false;
+  var parts = code.split('|');
+  if(parts[0] !== 'FD1') throw new Error('进度码格式不对');
+  var nb = parseInt(parts[1],10), hex = parts[2], texts = parts[3]||'', askRaw = parts.slice(4).join('|');
+  var boolEls = [];
+  document.querySelectorAll('input[id],textarea[id]').forEach(function(e){
+    if(e.type==='checkbox'||e.type==='radio') boolEls.push(e);
+  });
+  var bi = 0;
+  for(var i=0;i<hex.length && bi<nb;i++){
+    var v = parseInt(hex[i],16);
+    if(isNaN(v)) throw new Error('进度码损坏');
+    for(var j=0;j<4 && bi<nb;j++){
+      if(boolEls[bi]) boolEls[bi].checked = !!(v & (1<<(3-j)));
+      bi++;
+    }
+  }
+  var tEls = [];
+  document.querySelectorAll('input[type=text][id],textarea[id]').forEach(function(e){ tEls.push(e); });
+  tEls.forEach(function(e){ if(e.type==='text'||e.tagName==='TEXTAREA') e.value=''; });
+  if(texts){
+    texts.split('\x1e').forEach(function(p){
+      if(!p) return;
+      var k = p.indexOf(':');
+      if(k<0) return;
+      var idx = parseInt(p.slice(0,k),10);
+      if(tEls[idx]) tEls[idx].value = decodeURIComponent(p.slice(k+1));
+    });
+  }
+  try{ ASK = JSON.parse(askRaw||'{}'); }catch(e){ ASK = {}; }
+  /* 同步勾选视觉状态 */
+  document.querySelectorAll('input[type=checkbox],input[type=radio]').forEach(function(e){
+    e.dispatchEvent(new Event('change'));
+  });
+  document.querySelectorAll('.askbtn').forEach(function(b){
+    var on = ASK[b.dataset.id]!=null;
+    b.classList.toggle('on', on); b.textContent = on?'!':'?';
+  });
+  save(); upd();
+  return true;
+}
+function showBackup(){
+  var code = buildCode();
+  openModal(
+    '<h3>进度码</h3>'+
+    '<p>把下面这段码<b>复制</b>发到微信收藏或发给设计师，换手机、清了缓存都能凭它恢复全部内容。</p>'+
+    '<textarea id="codeBox" readonly>'+code.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</textarea>'+
+    '<div class="row"><button class="btn btn-main" onclick="copyCode()">复制进度码</button>'+
+    '<button class="btn btn-ghost" onclick="closeModal()">关闭</button></div>'+
+    '<p style="margin-top:16px;border-top:1px dashed var(--line);padding-top:14px">换设备续填？把之前保存的进度码粘贴到下面，点「恢复」。</p>'+
+    '<textarea id="codeIn" placeholder="在此粘贴进度码"></textarea>'+
+    '<div class="row"><button class="btn btn-main" onclick="restoreCode()">恢复进度</button></div>'
+  );
+}
+function copyCode(){
+  var ta = document.getElementById('codeBox');
+  var txt = ta.value;
+  ta.removeAttribute('readonly'); ta.select(); ta.setSelectionRange(0, txt.length);
+  var ok = false;
+  try{ ok = document.execCommand('copy'); }catch(e){}
+  ta.setAttribute('readonly','readonly');
+  if(!ok && navigator.clipboard){ navigator.clipboard.writeText(txt).then(function(){ alert('已复制'); }); return; }
+  alert(ok ? '已复制，去微信粘贴保存即可' : '复制失败，请长按选中后手动复制');
+}
+function restoreCode(){
+  var v = document.getElementById('codeIn').value;
+  try{
+    if(applyCode(v)){ closeModal(); alert('已恢复填写进度'); }
+  }catch(e){ alert('恢复失败：'+e.message); }
+}
+
+/* ================= 微信引导 ================= */
+function closeGuide(){
+  document.getElementById('wxGuide').classList.remove('on');
+  try{ localStorage.setItem(KEY+'_guide','1'); }catch(e){}
+}
+function stayInWx(){ closeGuide(); }
+function openInSafariHint(){
+  closeGuide();
+  openModal(
+    '<h3>在 Safari 中打开</h3>'+
+    '<p>请按下面步骤操作，Safari 里导出的 PDF 是<b>矢量文字版</b>，体积更小、放大也清晰，还能直接通过微信转发。</p>'+
+    '<p style="line-height:2.1">1、点微信右上角的 <b>···</b><br>2、选择 <b>在 Safari 中打开</b><br>'+
+    '3、在 Safari 底部点 <b>导出 PDF</b><br>4、打印预览页向上滑，放大预览图<br>'+
+    '5、点右上角 <b>分享</b> → 存储到「文件」或发送给设计师</p>'+
+    '<p style="color:var(--ask)">提示：在 Safari 里填写同样会自动保存草稿，不用担心内容丢失。</p>'+
+    '<div class="row"><button class="btn btn-main" onclick="closeModal()">知道了</button></div>'
+  );
+}
+
+/* ---- 初始化 ---- */
+render();
+load();
+upd();
+window.addEventListener('beforeunload', save);
+document.addEventListener('input', upd, true);
+document.addEventListener('change', upd, true);
+
+/* ---- 首次进入的引导 ---- */
+(function(){
+  var tips = document.querySelector('.tips');
+  if(IN_WX){
+    var b = document.createElement('div');
+    b.style.cssText='margin-top:8px;padding-top:8px;border-top:1px dashed #c3d5c8;color:#3b5a4c';
+    b.innerHTML = '您正在微信中打开。<b>用 Safari 打开可导出高清 PDF</b>（点右上角 ··· → 在 Safari 中打开）。'
+      + '也可以直接填，填完点底部「导出 PDF」在微信内生成。';
+    tips.appendChild(b);
+    var seen = false;
+    try{ seen = localStorage.getItem(KEY+'_guide')==='1'; }catch(e){}
+    if(!seen) setTimeout(function(){ document.getElementById('wxGuide').classList.add('on'); }, 900);
+  } else if(IS_SAFARI && IS_IOS){
+    var b2 = document.createElement('div');
+    b2.style.cssText='margin-top:8px;padding-top:8px;border-top:1px dashed #c3d5c8';
+    b2.innerHTML = '导出方式：点底部 <b>导出 PDF</b> → 在打印预览页 <b>放大预览图</b> → 点 <b>分享</b> 图标 → 存储到「文件」或发给设计师。';
+    tips.appendChild(b2);
+  }
+})();
+
+/* 滚动时同步章节导航高亮 */
+var secs = [].slice.call(document.querySelectorAll('#form .section'));
+var links = [].slice.call(document.querySelectorAll('.nav a'));
+window.addEventListener('scroll', function(){
+  var y = window.scrollY + 160, cur = 0;
+  secs.forEach(function(s,i){ if(s.offsetTop <= y) cur = i; });
+  links.forEach(function(a,i){ a.classList.toggle('active', i===cur); });
+}, {passive:true});
+</script>
+</body>
+</html>
