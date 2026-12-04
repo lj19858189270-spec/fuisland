@@ -139,11 +139,7 @@ img{max-width:100%;}
   background:#fff;font-size:13px;cursor:pointer;user-select:none;
   transition:all .16s;line-height:1.2;
 }
-.chip{position:relative;}
-.chip input{position:absolute;left:0;top:0;opacity:0;width:0;height:0;pointer-events:none;}
-.chip>span.txt{display:inline-block;white-space:normal;line-height:1.35;word-break:break-word;}
-.choice{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;}
-.choice.single .chip,.choice.check .chip{flex:0 1 auto;max-width:100%;}
+.chip input{position:absolute;opacity:0;width:0;height:0;pointer-events:none;}
 .chip .box{
   width:16px;height:16px;border:1.6px solid var(--ink-soft);border-radius:4px;
   display:flex;align-items:center;justify-content:center;flex:0 0 16px;
@@ -216,7 +212,12 @@ textarea.txt{min-height:70px;resize:vertical;}
 }
 .modal h3{margin:0 0 8px;font-size:19px;color:var(--accent);}
 .modal p{font-size:13px;color:var(--ink-soft);line-height:1.7;margin:0 0 16px;}
-.modal .qr-placeholder{width:200px;height:200px;margin:0 auto 12px;border-radius:12px;background:#fff;padding:10px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;}
+.modal .qr-placeholder{
+  width:180px;height:180px;margin:0 auto 14px;border-radius:14px;
+  background:repeating-linear-gradient(45deg,#2A2A28,#2A2A28 6px,#fff 6px,#fff 12px);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;
+  position:relative;overflow:hidden;
+}
 .modal .close-x{
   position:absolute;top:14px;right:16px;font-size:22px;color:var(--ink-soft);cursor:pointer;line-height:1;
 }
@@ -254,8 +255,6 @@ textarea.txt{min-height:70px;resize:vertical;}
   background:var(--bg);box-sizing:border-box;
 }
 .pdf-page + .pdf-page{border-top:1px solid var(--line);}
-/* 页内安全边距：避免内容（尤其顶部标题）贴住纸张边缘 */
-.pdf-page{padding:26px 40px 44px !important;}
 .pdf-page .pnum{
   position:absolute;bottom:20px;right:50px;font-size:10px;color:var(--ink-soft);
 }
@@ -264,7 +263,6 @@ textarea.txt{min-height:70px;resize:vertical;}
 }
 .pef-sec{font-size:11px;color:var(--accent);letter-spacing:2px;font-weight:700;margin-bottom:2px;}
 .pdf-h1{font-size:24px;font-weight:800;margin:0 0 4px;}
-.pdf-cont-h1{font-size:16px;font-weight:800;margin:0 0 10px;color:var(--accent);border-bottom:1.5px solid var(--accent);padding-bottom:5px;}
 .pdf-h2{font-size:15px;font-weight:700;margin:16px 0 6px;color:var(--accent);border-bottom:1.5px solid var(--accent);padding-bottom:4px;}
 .pdf-h3{font-size:13px;font-weight:700;margin:12px 0 4px;}
 .pdf-line{font-size:12px;line-height:1.9;margin:2px 0;color:var(--ink);}
@@ -279,32 +277,6 @@ textarea.txt{min-height:70px;resize:vertical;}
 }
 .pdf-default{font-size:11px;color:var(--accent-soft);background:rgba(44,76,59,.05);border-radius:6px;padding:6px 9px;margin:4px 0;line-height:1.7;}
 .pdf-default b{color:var(--accent);}
-
-
-/* ===== 房间需求（重点卧室） ===== */
-.room-card{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;margin:10px 0;}
-.room-card .rc-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:700;color:var(--accent);}
-.room-card .rc-head .cnt{background:var(--accent);color:#fff;border-radius:10px;padding:1px 9px;font-size:11px;font-weight:700;}
-.room-card .rc-body{margin-top:10px;}
-.room-grid{display:flex;flex-wrap:wrap;gap:10px;}
-.room-grid .rg-item{flex:1 1 130px;min-width:0;}
-.room-grid .rg-item > .f-label{font-size:12px;}
-.room-total{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--accent);
-  background:rgba(44,76,59,.07);border-radius:10px;padding:6px 12px;margin:4px 0 2px;}
-.dyn-list .dyn-item{display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap;}
-.dyn-list .dyn-item .txt{flex:1 1 140px;min-width:0;}
-.dyn-list .dyn-del{flex:0 0 auto;padding:6px 12px;border:1px solid var(--line);background:#fff;border-radius:10px;
-  font-size:12px;color:var(--ink-soft);cursor:pointer;font-family:inherit;}
-.add-btn{display:inline-block;padding:8px 14px;border:1.2px dashed var(--accent);color:var(--accent);
-  background:rgba(44,76,59,.04);border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;margin-top:6px;}
-.sub-mini{font-size:12px;color:var(--ink-soft);margin:2px 0 8px;}
-.pdf-rtable{width:100%;border-collapse:collapse;font-size:11px;margin:5px 0;}
-.pdf-rtable th{background:var(--accent);color:#fff;font-weight:600;padding:4px 6px;text-align:left;}
-.pdf-rtable td{border:1px solid var(--line);padding:4px 6px;vertical-align:top;line-height:1.5;}
-.pdf-rtable tr:nth-child(even) td{background:rgba(44,76,59,.03);}
-#pdfPreview .pdf-scroll{max-height:60vh;overflow:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:12px;}
-#pdfPreview .pdf-scroll img{display:block;width:100%;height:auto;}
-#pdf-root{left:-99999px;top:0;transform:none !important;}
 
 /* desktop */
 @media (min-width:860px){
@@ -782,22 +754,19 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
 <!-- ===== MODAL: share link ===== -->
 <div class="overlay" id="shareModal">
-  <div class="modal" style="position:relative;max-width:420px;">
-    <span class="close-x" onclick="closeModal()">&times;</span>
-    <h3>PDF 转发说明</h3>
-    <p>把下面链接发到群里或微信对话，打开即是<b>全新空白清单</b>，填写后可直接导出 PDF 转发。</p>
+  <div class="modal" style="position:relative;">
+    <span class="close-x" onclick="closeModal()">×</span>
+    <h3>✅ 清单已生成</h3>
+    <p>三种方式把这份空清单发给业主客户：</p>
     <div style="text-align:left;">
-      <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:6px;">清单链接</div>
+      <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:6px;">① 二维码（打印/微信扫码）</div>
+      <div class="qr-placeholder" id="qrBox">二维码区域</div>
+      <div style="font-size:12px;font-weight:700;color:var(--accent);margin:10px 0 6px;">② 直接分享链接</div>
       <input class="share-link" id="shareLink" readonly>
-      <button class="btn btn-primary" style="margin-top:10px;" onclick="copyLink()">&#128279; 复制链接并去微信粘贴</button>
-      <div style="font-size:11px;color:var(--ink-soft);margin-top:10px;line-height:1.8;background:rgba(44,76,59,.05);border-radius:8px;padding:9px 11px;">
-        <b style="color:var(--accent);">使用步骤</b><br>
-        1. 微信点开链接 &rarr; 右上角「&middot;&middot;&middot;」&rarr; 选「在浏览器打开」<br>
-        2. 逐项填写（都可以不填）&rarr; 点底部橙色「生成 PDF」<br>
-        3. 弹出分享面板 &rarr; 选微信转发 PDF
-      </div>
+      <button class="btn btn-primary" style="margin-bottom:8px;" onclick="copyLink()">复制链接</button>
     </div>
-    <button class="btn" style="background:var(--line);color:var(--ink);margin-top:10px;" onclick="closeModal()">我知道了</button>
+    <p style="font-size:11px;margin-top:8px;">每位客户扫码打开都是一份全新的空白清单。<br>填写完成后可在微信内一键生成 PDF 转发。</p>
+    <button class="btn" style="background:var(--line);color:var(--ink);" onclick="closeModal()">我知道了</button>
   </div>
 </div>
 
@@ -891,7 +860,15 @@ const SECTIONS = [
     num:"02", cn:"空间功能", en:"SPACE FUNCTION",
     intro:"家的功能，从来不是由房间名字决定的，而是由您的生活方式所定义。<br>本章节会梳理您与家人的日常居家习惯和空间需求。我们将从真实的生活场景里，找到空间该有的功能答案。",
     blocks:[
-      { sub:"玄关", en:"FOYER", label:"玄关", defaultNote:"我们会为您默认考虑到以下功能区，若不需要，请取消勾选：", default:["换鞋区（鞋柜+换鞋凳）","衣帽区","临时置物区（拆快递+购物袋不落地）","外出物品收纳区（儿童车、行李箱、露营装备等防尘）"], fields:[
+      { sub:"房间需求规划", en:"ROOM PLAN", label:"房间需求规划",
+        hint:"简单写下需要几个房间、想要哪些功能即可，每间怎么布置后续一起细化。",
+        fields:[
+          {type:"number", id:"rp_count", q:"需要几个房间（含卧室）", unit:"间", placeholder:"如 3"},
+          {type:"check", id:"rp_func", q:"这些房间需要哪些功能（可多选）",
+           options:["主卧","次卧","儿童房","长辈房","客房","书房","多功能房","衣帽间","储藏间"], withOther:true},
+          {type:"textarea", id:"rp_note", q:"补充说明（可选）", placeholder:"如：主卧希望朝南、需要一间能做榻榻米的房间"},
+        ]},
+{ sub:"玄关", en:"FOYER", label:"玄关", defaultNote:"我们会为您默认考虑到以下功能区，若不需要，请取消勾选：", default:["换鞋区（鞋柜+换鞋凳）","衣帽区","临时置物区（拆快递+购物袋不落地）","外出物品收纳区（儿童车、行李箱、露营装备等防尘）"], fields:[
         {type:"radio", id:"foyer_cabinet", q:"1. 现在的鞋柜是否够用？", options:["够用","不够","多了"], group:"foyer_cabinet"},
         {type:"number", id:"foyer_len", q:"2. 现在鞋柜容积 — 长度", placeholder:"0", unit:"m"},
         {type:"number", id:"foyer_h", q:"鞋柜高度", placeholder:"0", unit:"m"},
@@ -1007,35 +984,7 @@ const SECTIONS = [
         {type:"check", id:"other_rooms", q:"除以上空间，还需要哪些功能房间或功能区？", options:["储藏室","保姆间","书房","家庭办公","电竞房","茶室","家庭影院","棋牌室","健身房","瑜伽室","琴房","收藏室"]},
         {type:"textarea", id:"other_extra", q:"若有未提及需求，请告知", placeholder:"选填"},
       ]},
-  {
-    sub:"房间需求（重点：卧室）", en:"ROOM REQUIREMENTS", label:"房间需求",
-    hint:"这里只填「需要几间、分别做什么用」，不确定的可以留空。",
-    fields:[
-      {type:"roombed", id:"rooms_bed",
-        q:"卧室需求（重点）",
-        groups:[
-          {id:"master", name:"主卧", multi:false,
-           opts:["1.8m大床","1.5m床","双床可分床","独立衣帽间","独立书房/办公","影音/电视","婴儿床位","梳妆区","隔音加强","独立卫浴"],
-           ph:"如：夫妻二人，要安静、遮光好"},
-          {id:"kid", name:"孩子房", multi:true,
-           opts:["1.2m床","1.5m床","上下床/高低床","书桌","独立衣柜","玩具收纳","钢琴/乐器","学习护眼灯","二胎共用","隔音"],
-           ph:"如：老大上小学，需要书桌和整墙收纳"},
-          {id:"elder", name:"长辈房", multi:false,
-           opts:["1.5m床","1.2m床","靠近卫生间","适老化扶手","夜灯","轮椅通行","独立空调","电视"],
-           ph:"如：老人偶尔来住，靠近一层卫生间"},
-          {id:"guest", name:"客房", multi:false,
-           opts:["1.5m床","1.2m床","沙发床/榻榻米","兼书房","兼影音室","独立卫浴","折叠床收纳"],
-           ph:"如：兼书房，一年用几次"}
-        ]},
-      {type:"roomother", id:"rooms_other",
-        q:"其他房间需求",
-        presets:["书房","衣帽间","储物间","茶室","电竞房/游戏房","健身房","影音室","琴房","画室/手工房","儿童活动房","家政间","宠物房","酒窖","佛堂/神龛","客房"],
-        opts:["独立门/可封闭","需要做隔音","需要上下水","需要采光好","需要收纳多","需要空调","兼客房","明确定制"],
-        ph:"如：朝北小间做衣帽间"},
-      {type:"roomarea", id:"rooms_area", q:"面积期望与优先级"},
-    ]
-  },
-
+      ,,
     ]
   },
   {
@@ -1071,84 +1020,6 @@ const SECTIONS = [
    RENDER — build form DOM from data model
 ===================================================================== */
 const contentEl = document.getElementById('content');
-const ROOMBED_GROUPS=[{id:"master",name:"主卧",multi:false,opts:["1.8m大床","1.5m床","双床可分床","独立衣帽间","独立书房/办公","影音/电视","婴儿床位","梳妆区","隔音加强","独立卫浴"],ph:"如：夫妻二人，要安静、遮光好"},{id:"kid",name:"孩子房",multi:true,opts:["1.2m床","1.5m床","上下床/高低床","书桌","独立衣柜","玩具收纳","钢琴/乐器","学习护眼灯","二胎共用","隔音"],ph:"如：老大上小学，需要书桌和整墙收纳"},{id:"elder",name:"长辈房",multi:false,opts:["1.5m床","1.2m床","靠近卫生间","适老化扶手","夜灯","轮椅通行","独立空调","电视"],ph:"如：老人偶尔来住，靠近一层卫生间"},{id:"guest",name:"客房",multi:false,opts:["1.5m床","1.2m床","沙发床/榻榻米","兼书房","兼影音室","独立卫浴","折叠床收纳"],ph:"如：兼书房，一年用几次"}];
-const ROOMOTHER_OPTS=["独立门/可封闭","需要做隔音","需要上下水","需要采光好","需要收纳多","需要空调","兼客房","明确定制"];
-
-
-/* ===== 房间需求题型渲染 ===== */
-function roomNumInput(id,label,val,min){
-  return `<div class="rg-item"><label class="f-label">${label}</label>
-    <input class="num room-cnt" type="number" min="0" max="12" step="1" data-roomcnt="${id}" value="${(val===undefined||val===null?'':val)}" placeholder="0"></div>`;
-}
-function roomChips(id,opts,sel){
-  sel = sel||[];
-  return `<div class="choice check" data-group="${id}">`+opts.map(o=>{
-    const on = sel.indexOf(o)>=0 ? ' on':'';
-    return `<label class="chip check${on}"><input type="checkbox" data-id="${id}" value="${esc(o)}"${sel.indexOf(o)>=0?' checked':''}><span class="box">${checkSVG()}</span><span class="txt">${esc(o)}</span></label>`;
-  }).join('')+`</div>`;
-}
-function renderRoomBed(f){
-  let h=`<div class="room-total">卧室合计：<input class="num" type="number" id="${f.id}_total" value="" readonly style="width:56px;background:#F5F0E8;"> 间<span style="font-weight:400;color:var(--ink-soft);font-size:11px;">（下方自动合计）</span></div>`;
-  f.groups.forEach(g=>{
-    h+=`<div class="room-card" data-room="${g.id}">
-      <div class="rc-head"><span class="cnt">×<input class="num room-cnt" type="number" min="0" max="12" step="1" data-roomcnt="${g.id}" value="" placeholder="0" style="width:52px"></span>${esc(g.name)}${g.multi?'<span style="font-size:10px;color:var(--ink-soft);font-weight:400;">可多间</span>':''}</div>
-      <div class="rc-body room-grid" data-roombody="${g.id}"></div></div>`;
-  });
-  return h;
-}
-function renderRoomOther(f){
-  let h=`<div class="dyn-list" id="${f.id}_list"></div>
-    <div class="add-btn" data-roomadd="${f.id}">＋ 添加房间 / 空间</div>
-    <div class="sub-mini">点上方按钮自己加；也可直接点选下面常见空间快速添加。</div>
-    <div class="choice check" data-group="${f.id}_preset">`+f.presets.map(o=>`<label class="chip check"><input type="checkbox" data-id="${f.id}_preset" value="${esc(o)}"><span class="box">${checkSVG()}</span><span class="txt">${esc(o)}</span></label>`).join('')+`</div>`;
-  return h;
-}
-function renderRoomArea(f){
-  return `<div class="room-grid">
-    ${roomNumInput('area_master','主卧期望面积（㎡）','','')}
-    ${roomNumInput('area_kid','儿童房期望面积（㎡）','','')}
-    ${roomNumInput('area_living','客厅期望面积（㎡）','','')}
-    <div class="rg-item" style="flex:2 1 200px;"><label class="f-label">必须有 / 希望有 / 不需要</label>
-      <div class="choice check" data-group="room_must">${['主卧套房','独立衣帽间','书房','长辈房','客房','储物间','儿童活动区','家政间'].map(o=>`<label class="chip check"><input type="checkbox" data-id="room_must" value="${esc(o)}"><span class="box">${checkSVG()}</span><span class="txt">${esc(o)}</span></label>`).join('')}</div></div>
-    <div class="rg-item" style="flex:1 1 100%;"><label class="f-label">房间需求补充说明</label>
-      <textarea class="txt" id="rooms_note" placeholder="如：以后可能要二胎，孩子房希望两间差不多大；客房平时当书房用"></textarea></div>
-  </div>`;
-}
-/* 动态行：卧室分组展开 / 其他房间行 */
-function roomEnsureRows(card){
-  const g = (ROOMBED_GROUPS||[]).filter(x=>x.id===card.dataset.room)[0]; if(!g) return;
-  const n = Math.max(0, Math.min(12, parseInt(card.querySelector('.room-cnt').value||'0',10)||0));
-  const body = card.querySelector('[data-roombody]');
-  const olds = {}; body.querySelectorAll('.dyn-item').forEach(it=>{ (olds[it.dataset.k]=olds[it.dataset.k]||[]).push(it); });
-  body.innerHTML='';
-  for(let i=0;i<n;i++){
-    const key=g.id+(g.multi?('#'+(i+1)):'');
-    const old = olds[key] && olds[key][0];
-    const d=document.createElement('div'); d.className='dyn-item'; d.dataset.k=key;
-    d.innerHTML=`<div style="flex:1 1 100%;font-size:12px;font-weight:700;color:var(--accent);">${esc(g.name)}${g.multi?' '+(i+1):''}</div>
-      <div style="flex:1 1 120px;"><label class="f-label">床型 / 尺寸</label>
-        <input class="txt" type="text" data-k="${key}_bed" placeholder="如 1.5m床" value="${old?escHtml(old.querySelector('[data-k$="_bed"]').value):''}"></div>
-      <div style="flex:2 1 160px;"><label class="f-label">使用人 / 备注</label>
-        <input class="txt" type="text" data-k="${key}_who" placeholder="${esc(g.ph||'')}" value="${old?escHtml(old.querySelector('[data-k$="_who"]').value):''}"></div>
-      <div style="flex:1 1 100%;"><label class="f-label">必须具备（可多选）</label>${roomChips('rmust',g.opts,old?roomGetOldMust(old):[])}</div>`;
-    body.appendChild(d);
-  }
-  roomRecalcTotal();
-}
-function roomGetOldMust(old){ return [...old.querySelectorAll('.choice input:checked')].map(i=>i.value); }
-function roomRecalcTotal(){
-  let s=0; document.querySelectorAll('[data-roomcnt]').forEach(i=>{ s+=parseInt(i.value||'0',10)||0; });
-  const t=document.getElementById('rooms_bed_total'); if(t) t.value=s;
-}
-function roomOtherRow(name){
-  const d=document.createElement('div'); d.className='dyn-item';
-  d.innerHTML=`<input class="txt" type="text" data-k="name" placeholder="房间名称，如：书房" value="${escHtml(name||'')}">
-    <input class="txt" type="text" data-k="note" placeholder="用途 / 备注（选填）" style="flex:1 1 140px;">
-    <button type="button" class="dyn-del">删除</button>
-    <div style="flex:1 1 100%;"><label class="f-label">要求（可多选）</label>${roomChips('other_'+(name||Math.random().toString(36).slice(2,6))+'_must',ROOMOTHER_OPTS,[])}</div>`;
-  d.querySelector('.dyn-del').onclick=()=>{d.remove();};
-  return d;
-}
 
 function buildForm(){
   SECTIONS.forEach((sec, si)=>{
@@ -1189,7 +1060,7 @@ function buildForm(){
 
         if(f.type==='text' || f.type==='number'){
           const cls = f.type==='number'?'num':'txt';
-          const attrs = `type="${f.type}" id="${f.id}" placeholder="${f.placeholder||''}" ${f.disabled?'disabled':''}`;
+          const attrs = `type="${f.type}" id="${f.id}" placeholder="${f.placeholder||''}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" ${f.disabled?'disabled':''}`;
           if(f.unit){
             html += `<div class="inline-fields"><input class="${cls}" ${attrs}><span class="unit">${f.unit}</span></div>`;
           } else {
@@ -1202,17 +1073,14 @@ function buildForm(){
         else if(f.type==='check'){
           html += `<div class="choice check" data-group="${f.id}">`;
           f.options.forEach(o=>{
-            html += `<label class="chip check"><input type="checkbox" data-id="${f.id}" value="${esc(o)}"><span class="box">${checkSVG()}</span><span class="txt">${o}</span></label>`;
+            html += `<label class="chip check"><input type="checkbox" data-id="${f.id}" value="${esc(o)}"><span class="box">${checkSVG()}</span>${o}</label>`;
           });
           html += `</div>`;
         }
-        else if(f.type==='roombed'){ html += renderRoomBed(f); }
-        else if(f.type==='roomother'){ html += renderRoomOther(f); }
-        else if(f.type==='roomarea'){ html += renderRoomArea(f); }
         else if(f.type==='radio'){
           html += `<div class="choice single" data-group="${f.id}" data-single="1">`;
           f.options.forEach(o=>{
-            html += `<label class="chip radio"><input type="radio" name="${f.group||f.id}" data-id="${f.id}" value="${esc(o)}"><span class="box"></span><span class="txt">${o}</span></label>`;
+            html += `<label class="chip radio"><input type="radio" name="${f.group||f.id}" data-id="${f.id}" value="${esc(o)}"><span class="box"></span>${o}</label>`;
           });
           html += `</div>`;
         }
@@ -1256,29 +1124,6 @@ let currentPage = 0;
 const pages = ()=>document.querySelectorAll('.page');
 const navItems = ()=>document.querySelectorAll('.nav-item');
 
-
-function bindRoomEvents(){ if(window.__roomBound) return; window.__roomBound=1;
-  try{
-  ROOMBED_GROUPS.forEach(g=>{
-    const card=document.querySelector('.room-card[data-room='+JSON.stringify(g.id)+']'); if(!card) return;
-    const inp=card.querySelector('.room-cnt');
-    if(inp) inp.addEventListener('input',()=>roomEnsureRows(card));
-    roomEnsureRows(card);
-  });
-  if(!window.__addBound){window.__addBound=1;document.querySelectorAll('[data-roomadd]').forEach(btn=>{
-    btn.addEventListener('click',()=>{ const list=document.getElementById(btn.dataset.roomadd+'_list'); if(list) list.appendChild(roomOtherRow('')); });
-  });}
-  document.querySelectorAll('.choice[data-group$="_preset"]').forEach(g=>{
-    g.querySelectorAll('input[type=checkbox]').forEach(cb=>{
-      cb.addEventListener('change',()=>{
-        const list=document.getElementById(cb.dataset.id.replace(/_preset$/,'')+'_list'); if(!list) return;
-        if(cb.checked){ list.appendChild(roomOtherRow(cb.value)); }
-        else{ [...list.querySelectorAll('.dyn-item')].forEach(it=>{ if(it.querySelector('[data-k=name]').value===cb.value) it.remove(); }); }
-      });
-    });
-  });
-  }catch(e){ console.error('bindRoomEvents',e); }
-}
 function showPage(i){
   currentPage = i;
   pages().forEach((p,idx)=>p.classList.toggle('active', idx===i));
@@ -1303,9 +1148,15 @@ function showPage(i){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
+let pdfBusy = false;
 document.getElementById('nextBtn').addEventListener('click', ()=>{
   if(currentPage < SECTIONS.length-1){ showPage(currentPage+1); }
-  else { generatePDF(); }
+  else {
+    if(pdfBusy){ showToast('PDF 正在生成，请稍候…'); return; }
+    pdfBusy = true;
+    try{ generatePDF(); }catch(err){ pdfBusy=false; throw err; }
+    setTimeout(()=>{ pdfBusy=false; }, 3000);
+  }
 });
 document.getElementById('prevBtn').addEventListener('click', ()=>{ if(currentPage>0) showPage(currentPage-1); });
 navItems().forEach(n=>n.addEventListener('click', ()=>showPage(Number(n.dataset.page))));
@@ -1313,7 +1164,6 @@ navItems().forEach(n=>n.addEventListener('click', ()=>showPage(Number(n.dataset.
 /* =====================================================================
    COLLECT ANSWERS — read current form state into a JSON object
 ===================================================================== */
-try{bindRoomEvents();}catch(e){console.error(e);}
 function collectAnswers(){
   const data = {};
   document.querySelectorAll('.page').forEach(page=>{
@@ -1337,35 +1187,6 @@ function collectAnswers(){
         data[id] = [...checked].map(c=>c.value).filter(v=>v && v!=='on');
       }
     });
-    // 房间需求：卧室分组
-    page.querySelectorAll('.room-card[data-room]').forEach(card=>{
-      const id=card.dataset.room;
-      const cnt=parseInt((card.querySelector('.room-cnt')||{}).value||'0',10)||0;
-      const rows=[...card.querySelectorAll('.dyn-item')].map(it=>{
-        const bed=it.querySelector('[data-k$="_bed"]'), who=it.querySelector('[data-k$="_who"]');
-        const must=[...it.querySelectorAll('.choice input:checked')].map(c=>c.value);
-        return {bed:bed?bed.value.trim():'', who:who?who.value.trim():'', must:must};
-      });
-      if(cnt>0||rows.length) data['__rooms__'+id]={count:cnt, rows:rows};
-    });
-    // 房间需求：其他房间
-    page.querySelectorAll('[data-roomadd]').forEach(b=>{
-      const list=document.getElementById(b.dataset.roomadd+'_list');
-      const rows=[...list.querySelectorAll('.dyn-item')].map(it=>{
-        const n=it.querySelector('[data-k=name]'), nt=it.querySelector('[data-k=note]');
-        const must=[...it.querySelectorAll('.choice input:checked')].map(c=>c.value);
-        const sz=it.querySelector('[data-k=size]'); return {name:n?n.value.trim():'', note:nt?nt.value.trim():'', size:sz?sz.value.trim():'', must:must};
-      }).filter(r=>r.name||r.note||r.must.length);
-      if(rows.length) data['__rooms__other']=rows;
-    });
-    // 房间需求：面积 / 必须有
-    ['area_master','area_kid','area_living'].forEach(k=>{
-      const el=document.getElementById(k);
-      if(el&&el.value&&el.value.trim()) data['__rooms__area']=[data['__rooms__area'],el.value.trim()+'㎡'].filter(Boolean).join(' / ');
-    });
-    { const rm=[...document.querySelectorAll('.choice input[data-id=room_must]:checked')].map(c=>c.value);
-      if(rm.length) data['__rooms__must']=rm; }
-    { const rn=document.getElementById('rooms_note'); if(rn&&rn.value.trim()) data['__rooms__note']=rn.value.trim(); }
     // default-config chips (data-defaults) — collect as block-level
     page.querySelectorAll('.defgrid').forEach(dg=>{
       const key = dg.dataset.defaults; // "si-bi"
@@ -1430,29 +1251,6 @@ function buildPdfDom(){
         html += defHtml;
       }
 
-      // 房间需求：卧室
-      const rb=data['__rooms__bed'];
-      if(rb&&rb.length){
-        html+=`<div class="pdf-line"><span class="k">${'卧室需求（重点）'}：</span><span class="pdf-val">共 ${rb.reduce((s,g)=>s+(g.count||0),0)} 间</span></div>`;
-        html+='<table class="pdf-rtable"><tr><th>卧室</th><th>数量</th><th>床型</th><th>使用人 / 备注</th><th>必须具备</th></tr>';
-        rb.forEach(g=>{
-          if(!g.rows||!g.rows.length){ html+=`<tr><td>${escHtml(g.name)}</td><td>${g.count||0}</td><td></td><td></td><td></td></tr>`; return; }
-          g.rows.forEach(r=>{ html+=`<tr><td>${escHtml(g.name)}</td><td>${g.count||0}</td><td>${escHtml(r.bed)}</td><td>${escHtml(r.who)}</td><td>${(r.must||[]).map(escHtml).join('、')}</td></tr>`; });
-        });
-        html+='</table>';
-      }
-      const ro=data['__rooms__other'];
-      if(ro&&ro.length){
-        html+=`<div class="pdf-line"><span class="k">其他房间需求：</span></div><table class="pdf-rtable"><tr><th>房间</th><th>用途 / 备注</th><th>面积/尺寸</th><th>要求</th></tr>`+
-          ro.map(r=>`<tr><td>${escHtml(r.name)}</td><td>${escHtml(r.note)}</td><td>${escHtml(r.size||'')}</td><td>${(r.must||[]).map(escHtml).join('、')}</td></tr>`).join('')+`</table>`;
-      }
-      const ra=data['__rooms__area'];
-      if(ra){ html+=`<div class="pdf-line"><span class="k">面积期望：</span><span class="pdf-val">${escHtml(ra)}</span></div>`; }
-      const rn=data['__rooms__note'];
-      if(rn){ html+=`<div class="pdf-line"><span class="k">房间需求补充说明：</span><span class="pdf-val">${escHtml(rn)}</span></div>`; }
-      const rm=data['__rooms__must'];
-      if(rm&&rm.length){ html+=`<div class="pdf-line"><span class="k">房间优先级</span></div><div class="pdf-chiprow">`+rm.map(v=>`<span class="pdf-chip">${escHtml(v)}</span>`).join('')+`</div>`; }
-
       blk.fields.forEach(f=>{
         // skip placeholder-only questions? no — show answer or "未填写"
         let ans = null;
@@ -1472,76 +1270,11 @@ function buildPdfDom(){
           }
         }
       });
-    });
-    // 按内容实际高度分栏切片：避免内容被硬压进固定高度导致文字重叠
-    // 测量用容器：宽度/内边距/字号与最终 .pdf-page 完全一致，
-    // 否则测量高度与渲染高度不符，页底内容会被切到下一页（上下页错位）
-    const holder=document.createElement('div');
-    holder.innerHTML=html;
-    const blocks=[...holder.children];
-    const PAGE_W=794, PAD_T=26, PAD_B=44;
-    const MAXH=1123-PAD_T-PAD_B;          // 正文可用高度
-    const CONT_H=40;                       // 续页标题占用高度
-    const meter=document.createElement('div');
-    meter.style.cssText='position:absolute;left:-99999px;top:0;width:'+PAGE_W+'px;'
-      +'padding:'+PAD_T+'px 40px '+PAD_B+'px;box-sizing:border-box;'
-      +'background:#F5F0E8;font-size:12px;line-height:1.9;visibility:hidden;';
-    root.appendChild(meter);
-    const chunks=[[]]; let H=0, PAGE_TOP=0;
-    blocks.forEach(el=>{
-      meter.innerHTML='';
-      const probe=document.createElement(el.tagName||'div');
-      probe.innerHTML=el.innerHTML; probe.className=el.className;
-      if(el.style&&el.style.cssText) probe.style.cssText=el.style.cssText;
-      meter.appendChild(probe);
-      let eh=probe.getBoundingClientRect().height||60;
-      // 块级元素的外边距在 getBoundingClientRect 里不计入，手动补上，防止低估高度
-      const cs=getComputedStyle(probe);
-      eh += (parseFloat(cs.marginTop)||0)+(parseFloat(cs.marginBottom)||0);
-      const limit = chunks.length===0 ? MAXH : (MAXH-CONT_H);
-      if(H+eh>limit && chunks[chunks.length-1].length){ chunks.push([]); H=0; PAGE_TOP=meter.scrollHeight; blocks.forEach(function(b){ if(b._m) b._h=b._m; }); }
-      el._mH=eh; el._mTop=PAGE_TOP+ (chunks[chunks.length-1].length? H:0);
-      chunks[chunks.length-1].push(el); H+=eh;
-    });
-    meter.remove();
-    // 单个块比一页还高（全选时选项很多）：按行拆开，避免超页高被画布裁掉
-    const LINE_GAP=14;
-    function splitBlock(el){
-      const t=document.createElement('div');
-      t.style.cssText='position:absolute;left:-99999px;width:714px;padding:0 40px;box-sizing:content-box;font-size:12px;line-height:1.9;visibility:hidden;';
-      t.innerHTML=el.outerHTML; root.appendChild(t);
-      const kids=[...t.firstChild.children]; let out=[];
-      if(kids.length>1){
-        let cur=null;
-        kids.forEach(k=>{
-          const h=k.getBoundingClientRect().height+(parseFloat(getComputedStyle(k).marginTop)||0)+(parseFloat(getComputedStyle(k).marginBottom)||0);
-          if(!cur||cur.h+h>LINE_GAP+MAXH){ cur={html:'<div class="'+el.className+'"></div>',h:LINE_GAP}; out.push(cur); }
-          cur.html=cur.html.replace('</div>', k.outerHTML+'</div>'); cur.h+=h;
-        });
-      }
-      if(out.length<2) out=[el.outerHTML];
-      t.remove(); return out;
-    }
-    const finalChunks=[[]];
-    let FH=0;
-    chunks.forEach(c=>{
-      c.forEach(el=>{
-        const parts = (typeof el==='string') ? [el] : splitBlock(el);
-        parts.forEach(p=>{
-          const ph=typeof el==='string'?60:el._mH;
-          const limit = finalChunks.length===0 ? MAXH : (MAXH-CONT_H);
-          if(FH+ph>limit && finalChunks[finalChunks.length-1].length){ finalChunks.push([]); FH=0; }
-          finalChunks[finalChunks.length-1].push(p); FH+=ph;
-        });
-      });
-    });
-    finalChunks.forEach((c,ci)=>{
-      const pg=document.createElement('div');
-      pg.className='pdf-page';
-      pg.innerHTML=(ci===0?'':'<div class="pdf-cont-h1">'+sec.cn+'（续）</div>')+c.join('');
-      root.appendChild(pg);
-    });
 
+
+    });
+    page.innerHTML = html;
+    root.appendChild(page);
   });
 
   // page numbers & footer
@@ -1559,46 +1292,27 @@ function escHtml(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').re
 
 async function generatePDF(){
   showToast('正在生成 PDF，请稍候…');
-  const __hid=[...document.querySelectorAll('.overlay,.fab,.bottombar,.appbar')].map(e=>{const d=e.style.display;e.style.display='none';return [e,d];});
-  let pageCount;
-  let pdf;
-  try{
-  pageCount = buildPdfDom();
+  const pageCount = buildPdfDom();
   const root = document.getElementById('pdf-root');
   const {jsPDF} = window.jspdf;
-  const PDF_W=794*2, PDF_H=1123*2;
-  pdf = new jsPDF({unit:'px', format:[794,1123], orientation:'portrait'});
+  const pdf = new jsPDF({unit:'px', format:[794,1123], orientation:'portrait'});
 
   for(let i=0;i<pageCount;i++){
     const node = root.querySelectorAll('.pdf-page')[i];
     try{
-      // 按内容真实高度渲染，再等比居中画到固定比例页上 —— 不拉伸、不变形
-      // 以页盒真实高度渲染（含 padding），高度已与分页测量口径一致，不会再切到相邻页内容
-      const h = Math.max(300, Math.round(node.getBoundingClientRect().height||1123));
       const canvas = await html2canvas(node, {
-        scale:2, width:794, height:h,
-        backgroundColor:'#F5F0E8', useCORS:true, logging:false, scrollX:0, scrollY:0,
-        windowWidth:794, windowHeight:h
+        scale:2, width:794, height:1123,
+        backgroundColor:'#F5F0E8', useCORS:true, logging:false
       });
-      const cw=canvas.width, ch=canvas.height;
-      const scale=Math.min(PDF_W/cw, PDF_H/ch);
-      const w=cw*scale, hh=ch*scale;
-      const tmp=document.createElement('canvas'); tmp.width=PDF_W; tmp.height=PDF_H;
-      const ctx=tmp.getContext('2d');
-      ctx.fillStyle='#F5F0E8'; ctx.fillRect(0,0,PDF_W,PDF_H);
-      ctx.drawImage(canvas, Math.floor((PDF_W-w)/2), Math.floor((PDF_H-hh)/2), Math.ceil(w), Math.ceil(hh));
-      const imgData = tmp.toDataURL('image/jpeg', 0.92);
+      const imgData = canvas.toDataURL('image/jpeg', 0.92);
       if(i>0) pdf.addPage([794,1123],'portrait');
-      pdf.addImage(imgData, 'JPEG', 0, 0, 794, 1123, undefined, 'FAST');
-      window.__pdfPages=(window.__pdfPages||0)+1; window.__pageHeights=window.__pageHeights||[]; window.__pageHeights.push(canvas.width+'/'+canvas.height);
+      pdf.addImage(imgData, 'JPEG', 0, 0, 794, 1123);
     }catch(err){ console.error('page render error', err); }
   }
 
-  }finally{ __hid.forEach(([e,d])=>{e.style.display=d;}); }
   const blob = pdf.output('blob');
   const url = URL.createObjectURL(blob);
   const filename = '浮岛住宅设计需求清单_' + new Date().toISOString().slice(0,10) + '.pdf';
-  window.__pdfBlob = blob; window.__pdfName = filename;
 
   // In WeChat / mobile, trigger native "open in browser" share sheet via <a download>
   const a = document.createElement('a');
@@ -1613,23 +1327,14 @@ async function generatePDF(){
     showToast('长按下方预览可保存');
   }
 
-  // 优先调起系统分享面板（iOS/安卓均可直接发微信），失败则退回预览弹层
-  var shared=false;
-  pdfBlob = blob; pdfFilename = filename;
-  try{
-    var file = new File([blob], filename, {type:'application/pdf'});
-    if(navigator.canShare && navigator.canShare({files:[file]}) && navigator.share){
-      try{ await navigator.share({files:[file], title:filename}); shared=true; }catch(e){}
-    }
-  }catch(e){}
-  if(!shared) openPdfPreview(url, filename);
+  // Also open preview so user can long-press to share (WeChat friendly)
+  openPdfPreview(url, filename);
 
   // revoke after delay
   setTimeout(()=>{ URL.revokeObjectURL(url); }, 60*1000);
 }
 
 /* Preview modal with PDF embed + share hint */
-let pdfBlob = null, pdfFilename = '';
 function openPdfPreview(url, filename){
   // create or update overlay
   let ov = document.getElementById('pdfPreview');
@@ -1640,10 +1345,9 @@ function openPdfPreview(url, filename){
       <div class="modal" style="max-width:440px;position:relative;">
         <span class="close-x" onclick="document.getElementById('pdfPreview').classList.remove('show')">×</span>
         <h3>📄 PDF 已生成</h3>
-        <p style="font-size:12px;" id="pdfTip">分享面板没弹出？点下方按钮保存，再到「文件」App 里找到它转发微信。</p>
-        <iframe id="pdfFrame" style="width:100%;height:300px;border:1px solid var(--line);border-radius:12px;background:#fff;"></iframe>
-        <a id="pdfDownBtn" class="btn btn-primary" style="display:block;margin-top:12px;text-decoration:none;">⬇️ 保存 PDF 到手机</a>
-        <button id="pdfShareBtn" class="btn" style="background:var(--accent);color:#fff;margin-top:8px;width:100%;">&#128228; 分享到微信</button>
+        <p style="font-size:12px;">下方为 PDF 预览，<b>长按预览图 → 保存 / 转发给设计师</b>。<br>也可先下载文件再分享。</p>
+        <iframe id="pdfFrame" style="width:100%;height:340px;border:1px solid var(--line);border-radius:12px;background:#fff;"></iframe>
+        <a id="pdfDownBtn" class="btn btn-primary" style="display:block;margin-top:12px;text-decoration:none;">⬇️ 下载 / 保存 PDF</a>
         <button class="btn" style="background:var(--line);color:var(--ink);margin-top:8px;" onclick="document.getElementById('pdfPreview').classList.remove('show')">关闭</button>
       </div>`;
     document.body.appendChild(ov);
@@ -1652,56 +1356,45 @@ function openPdfPreview(url, filename){
   const down  = document.getElementById('pdfDownBtn');
   down.href = url; down.download = filename;
   frame.src = url;
-  var sbtn = document.getElementById('pdfShareBtn');
-  if(sbtn){
-    sbtn.onclick = async function(){
-      try{
-        var f = new File([pdfBlob], pdfFilename, {type:'application/pdf'});
-        if(navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f], title:pdfFilename}); }
-        else { showToast('请点上方「保存 PDF」，再到文件App转发'); }
-      }catch(e){}
-    };
-  }
   ov.classList.add('show');
 }
 
 /* =====================================================================
-   SHARE — PDF export & forward help
+   SHARE / QR CODE — for distributing the blank form
 ==================================================================== */
 function getShareUrl(){
-  var u = window.location.href.split('#')[0];
-  if(/^file:/i.test(u)) return '';
-  return u;
+  // The live URL of this page. In production, replace with your deployed link.
+  return window.location.href.split('#')[0];
 }
+
+// We use a lightweight QR generator (QRious CDN) when modal opens
 function openShareModal(){
-  var url = getShareUrl();
-  var inp = document.getElementById('shareLink');
-  if(!url){
-    inp.value = '（当前是本地文件，没有网址）';
-    showToast('请先部署到服务器，用网址打开后再复制链接');
-  }else{
-    inp.value = url;
-  }
-  document.getElementById('shareModal').classList.add('show');
-  // 自动选中，方便一键复制
-  setTimeout(function(){ try{ inp.focus(); inp.select(); }catch(e){} }, 200);
+  const url = getShareUrl();
+  document.getElementById('shareLink').value = url;
+  const modal = document.getElementById('shareModal');
+  modal.classList.add('show');
+  // generate QR code
+  const qrBox = document.getElementById('qrBox');
+  qrBox.innerHTML = '';
+  // Dynamically load QRious to keep initial payload small
+  if(!window.QRious){
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js';
+    s.onload = ()=>drawQR(url, qrBox);
+    document.head.appendChild(s);
+  } else drawQR(url, qrBox);
+}
+function drawQR(url, box){
+  const canvas = document.createElement('canvas');
+  canvas.width = 360; canvas.height = 360;
+  box.appendChild(canvas);
+  new QRious({element:canvas, value:url, size:360, level:'M', foreground:'#2C4C3B', background:'#ffffff'});
 }
 function closeModal(){ document.getElementById('shareModal').classList.remove('show'); }
 function copyLink(){
-  const inp = document.getElementById('shareLink');
-  const link = inp.value;
-  if(!link || link.indexOf('http')!==0){ showToast('请先用网址打开本页'); return; }
-  let done = function(){ showToast('🔗 链接已复制，去微信粘贴发送'); };
-  try{ inp.removeAttribute('readonly'); inp.focus(); inp.select(); inp.setSelectionRange(0, 9999); }catch(e){}
-  let ok = false;
-  try{ ok = document.execCommand('copy'); }catch(e){}
-  try{ inp.setAttribute('readonly',''); }catch(e){}
-  if(ok){ done(); return; }
-  if(navigator.clipboard){
-    navigator.clipboard.writeText(link).then(done, function(){ showToast('请长按链接手动复制'); });
-    return;
-  }
-  showToast('请长按链接手动复制');
+  const link = document.getElementById('shareLink').value;
+  if(navigator.clipboard){ navigator.clipboard.writeText(link).then(()=>showToast('🔗 链接已复制')); }
+  else { showToast('请手动复制链接'); }
 }
 
 // expose for debugging
@@ -1725,59 +1418,13 @@ function showToast(msg){
 ===================================================================== */
 window.addEventListener('DOMContentLoaded', ()=>{
   showPage(0);
-  // 微信内打开时提示用浏览器打开（微信里 PDF 保存/转发受限）
-  try{
-    if(/MicroMessenger/i.test(navigator.userAgent) && !/^file:/i.test(location.href)){
-      var tip=document.createElement('div');
-      tip.style.cssText='background:#B26A3A;color:#fff;font-size:11.5px;line-height:1.6;padding:8px 14px;text-align:center;position:sticky;top:0;z-index:80;';
-      tip.innerHTML='&#128161; 建议点右上角「&middot;&middot;&middot;」&rarr;<b>在浏览器打开</b>，导出 PDF 更顺畅';
-      var bar=document.querySelector('.appbar')||document.querySelector('.progress-wrap');
-      if(bar&&bar.parentNode) bar.parentNode.insertBefore(tip,bar); else document.body.insertBefore(tip,document.body.firstChild);
-    }
-  }catch(e){}
   // floating share button (bottom-right, above bottom bar)
   const fab = document.createElement('button');
-  fab.innerHTML = '📄 PDF转发';
-  fab.title = '查看 PDF 导出与转发说明'; fab.style.cssText = 'position:fixed;right:14px;bottom:78px;z-index:70;background:var(--accent);color:#fff;border:none;border-radius:24px;padding:10px 16px;font-size:13px;font-weight:700;box-shadow:0 4px 14px rgba(44,76,59,.35);font-family:inherit;';
+  fab.innerHTML = '📤 分发清单';
+  fab.style.cssText = 'position:fixed;right:14px;bottom:78px;z-index:70;background:var(--accent);color:#fff;border:none;border-radius:24px;padding:10px 16px;font-size:13px;font-weight:700;box-shadow:0 4px 14px rgba(44,76,59,.35);font-family:inherit;';
   fab.addEventListener('click', openShareModal);
   document.body.appendChild(fab);
 });
 </script>
-<script>
-<script>
-function renderQRInto(box,text){
-  if(!box) return false;
-  try{
-    box.innerHTML='';
-    if(!text){ box.innerHTML='<div style="font-size:12px;color:#B26A3A;padding:10px;line-height:1.7;text-align:center">当前是本地文件，没有可扫码的网址<br>请先部署到服务器，再用网址打开本页</div>'; return false; }
-    var qr=qrcode(0,'M');            // 0=自动版本，M=15%容错
-    qr.addData(text,'Byte');
-    qr.make();
-    var n=qr.getModuleCount(), cell=6, margin=4;
-    var size=n*cell+margin*2;
-    var cv=document.createElement('canvas');
-    var dpr=window.devicePixelRatio||1;
-    cv.width=size*dpr; cv.height=size*dpr;
-    cv.style.width='260px'; cv.style.height='260px'; cv.style.maxWidth='100%';
-    var ctx=cv.getContext('2d');
-    ctx.scale(dpr,dpr);
-    ctx.fillStyle='#FFFFFF'; ctx.fillRect(0,0,size,size);
-    ctx.fillStyle='#2C4C3B';
-    for(var r=0;r<n;r++)for(var c=0;c<n;c++){
-      if(qr.isDark(r,c)) ctx.fillRect(margin+c*cell,margin+r*cell,cell,cell);
-    }
-    box.appendChild(cv);
-    var t=document.createElement('div');
-    t.style.cssText='font-size:11px;color:#5C5852;margin-top:8px;word-break:break-all';
-    t.textContent=text;
-    box.appendChild(t);
-    return true;
-  }catch(e){
-    box.innerHTML='<div style="font-size:12px;color:#B26A3A;padding:10px;text-align:center">二维码生成失败，请用下方链接</div>';
-    return false;
-  }
-}
-</script>
-
 </body>
 </html>
