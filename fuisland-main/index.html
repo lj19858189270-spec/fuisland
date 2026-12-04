@@ -254,6 +254,8 @@ textarea.txt{min-height:70px;resize:vertical;}
   background:var(--bg);box-sizing:border-box;
 }
 .pdf-page + .pdf-page{border-top:1px solid var(--line);}
+/* 页内安全边距：避免内容（尤其顶部标题）贴住纸张边缘 */
+.pdf-page{padding:26px 40px 44px !important;}
 .pdf-page .pnum{
   position:absolute;bottom:20px;right:50px;font-size:10px;color:var(--ink-soft);
 }
@@ -262,6 +264,7 @@ textarea.txt{min-height:70px;resize:vertical;}
 }
 .pef-sec{font-size:11px;color:var(--accent);letter-spacing:2px;font-weight:700;margin-bottom:2px;}
 .pdf-h1{font-size:24px;font-weight:800;margin:0 0 4px;}
+.pdf-cont-h1{font-size:16px;font-weight:800;margin:0 0 10px;color:var(--accent);border-bottom:1.5px solid var(--accent);padding-bottom:5px;}
 .pdf-h2{font-size:15px;font-weight:700;margin:16px 0 6px;color:var(--accent);border-bottom:1.5px solid var(--accent);padding-bottom:4px;}
 .pdf-h3{font-size:13px;font-weight:700;margin:12px 0 4px;}
 .pdf-line{font-size:12px;line-height:1.9;margin:2px 0;color:var(--ink);}
@@ -1471,27 +1474,74 @@ function buildPdfDom(){
       });
     });
     // 按内容实际高度分栏切片：避免内容被硬压进固定高度导致文字重叠
+    // 测量用容器：宽度/内边距/字号与最终 .pdf-page 完全一致，
+    // 否则测量高度与渲染高度不符，页底内容会被切到下一页（上下页错位）
     const holder=document.createElement('div');
     holder.innerHTML=html;
     const blocks=[...holder.children];
-    const MAXH=980;
-    const chunks=[[]]; let H=0;
+    const PAGE_W=794, PAD_T=26, PAD_B=44;
+    const MAXH=1123-PAD_T-PAD_B;          // 正文可用高度
+    const CONT_H=40;                       // 续页标题占用高度
+    const meter=document.createElement('div');
+    meter.style.cssText='position:absolute;left:-99999px;top:0;width:'+PAGE_W+'px;'
+      +'padding:'+PAD_T+'px 40px '+PAD_B+'px;box-sizing:border-box;'
+      +'background:#F5F0E8;font-size:12px;line-height:1.9;visibility:hidden;';
+    root.appendChild(meter);
+    const chunks=[[]]; let H=0, PAGE_TOP=0;
     blocks.forEach(el=>{
-      const tags=['DIV','P'];
+      meter.innerHTML='';
       const probe=document.createElement(el.tagName||'div');
       probe.innerHTML=el.innerHTML; probe.className=el.className;
       if(el.style&&el.style.cssText) probe.style.cssText=el.style.cssText;
-      const wrap=document.createElement('div'); wrap.appendChild(probe);
-      root.appendChild(wrap); const eh=probe.getBoundingClientRect().height||60; wrap.remove();
-      if(H+eh>MAXH && chunks[chunks.length-1].length){ chunks.push([]); H=0; }
-      chunks[chunks.length-1].push(el.outerHTML); H+=eh;
+      meter.appendChild(probe);
+      let eh=probe.getBoundingClientRect().height||60;
+      // 块级元素的外边距在 getBoundingClientRect 里不计入，手动补上，防止低估高度
+      const cs=getComputedStyle(probe);
+      eh += (parseFloat(cs.marginTop)||0)+(parseFloat(cs.marginBottom)||0);
+      const limit = chunks.length===0 ? MAXH : (MAXH-CONT_H);
+      if(H+eh>limit && chunks[chunks.length-1].length){ chunks.push([]); H=0; PAGE_TOP=meter.scrollHeight; blocks.forEach(function(b){ if(b._m) b._h=b._m; }); }
+      el._mH=eh; el._mTop=PAGE_TOP+ (chunks[chunks.length-1].length? H:0);
+      chunks[chunks.length-1].push(el); H+=eh;
     });
-    chunks.forEach((c,ci)=>{
+    meter.remove();
+    // 单个块比一页还高（全选时选项很多）：按行拆开，避免超页高被画布裁掉
+    const LINE_GAP=14;
+    function splitBlock(el){
+      const t=document.createElement('div');
+      t.style.cssText='position:absolute;left:-99999px;width:714px;padding:0 40px;box-sizing:content-box;font-size:12px;line-height:1.9;visibility:hidden;';
+      t.innerHTML=el.outerHTML; root.appendChild(t);
+      const kids=[...t.firstChild.children]; let out=[];
+      if(kids.length>1){
+        let cur=null;
+        kids.forEach(k=>{
+          const h=k.getBoundingClientRect().height+(parseFloat(getComputedStyle(k).marginTop)||0)+(parseFloat(getComputedStyle(k).marginBottom)||0);
+          if(!cur||cur.h+h>LINE_GAP+MAXH){ cur={html:'<div class="'+el.className+'"></div>',h:LINE_GAP}; out.push(cur); }
+          cur.html=cur.html.replace('</div>', k.outerHTML+'</div>'); cur.h+=h;
+        });
+      }
+      if(out.length<2) out=[el.outerHTML];
+      t.remove(); return out;
+    }
+    const finalChunks=[[]];
+    let FH=0;
+    chunks.forEach(c=>{
+      c.forEach(el=>{
+        const parts = (typeof el==='string') ? [el] : splitBlock(el);
+        parts.forEach(p=>{
+          const ph=typeof el==='string'?60:el._mH;
+          const limit = finalChunks.length===0 ? MAXH : (MAXH-CONT_H);
+          if(FH+ph>limit && finalChunks[finalChunks.length-1].length){ finalChunks.push([]); FH=0; }
+          finalChunks[finalChunks.length-1].push(p); FH+=ph;
+        });
+      });
+    });
+    finalChunks.forEach((c,ci)=>{
       const pg=document.createElement('div');
       pg.className='pdf-page';
-      pg.innerHTML=(ci===0?'':'<div class="pdf-h1" style="font-size:16px;">'+sec.cn+'（续）</div>')+c.join('');
+      pg.innerHTML=(ci===0?'':'<div class="pdf-cont-h1">'+sec.cn+'（续）</div>')+c.join('');
       root.appendChild(pg);
     });
+
   });
 
   // page numbers & footer
@@ -1523,6 +1573,7 @@ async function generatePDF(){
     const node = root.querySelectorAll('.pdf-page')[i];
     try{
       // 按内容真实高度渲染，再等比居中画到固定比例页上 —— 不拉伸、不变形
+      // 以页盒真实高度渲染（含 padding），高度已与分页测量口径一致，不会再切到相邻页内容
       const h = Math.max(300, Math.round(node.getBoundingClientRect().height||1123));
       const canvas = await html2canvas(node, {
         scale:2, width:794, height:h,
