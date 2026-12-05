@@ -261,6 +261,18 @@ textarea.txt{min-height:70px;resize:vertical;}
 .pdf-page .pfoot{
   position:absolute;bottom:18px;left:50px;font-size:9px;color:var(--ink-soft);letter-spacing:1px;
 }
+/* 长章节分栏排版（主要作用于打印/PDF） */
+.pdf-page.pf-cols{columns:2;column-gap:6mm;column-fill:auto;}
+.pdf-page.pf-cols .pdf-h1,
+.pdf-page.pf-cols .pef-sec{column-span:all;-webkit-column-span:all;}
+.pdf-page.pf-cols .pdf-h2{break-after:avoid;page-break-after:avoid;}
+.pdf-page.pf-cols .pdf-line,
+.pdf-page.pf-cols .pdf-chiprow{break-inside:avoid;page-break-inside:avoid;}
+.pdf-page.pf-tight .pdf-line{line-height:1.6;margin:1px 0;}
+.pdf-page.pf-tight .pdf-h2{margin:9px 0 4px;}
+.pdf-page.pf-tight .pdf-h3{margin:8px 0 3px;}
+.pdf-page.pf-small .pdf-line{font-size:10.5px;}
+.pdf-page.pf-small .pdf-chip{font-size:9.5px;padding:1px 5px;}
 .pef-sec{font-size:11px;color:var(--accent);letter-spacing:2px;font-weight:700;margin-bottom:2px;}
 .pdf-h1{font-size:24px;font-weight:800;margin:0 0 4px;}
 .pdf-h2{font-size:15px;font-weight:700;margin:16px 0 6px;color:var(--accent);border-bottom:1.5px solid var(--accent);padding-bottom:4px;}
@@ -287,6 +299,38 @@ textarea.txt{min-height:70px;resize:vertical;}
   .progress-wrap{display:none;}
   .bottombar{padding:14px 40px;}
   .toast{bottom:110px;}
+}
+
+/* ===== Print: 用系统打印“保存为 PDF” ===== */
+@media print{
+  @page{size:A4 portrait;margin:0;}
+  html,body{background:#fff !important;margin:0;padding:0;}
+  body > *{display:none !important;}
+  body > #pdf-root{
+    display:block !important;position:static !important;left:auto !important;top:auto !important;
+    width:210mm !important;background:#fff;
+  }
+  body > #pdf-root .pdf-page{
+    width:210mm !important;height:297mm !important;min-height:297mm !important;max-height:297mm !important;
+    padding:11mm 11mm 9mm !important;margin:0 !important;border:none !important;
+    box-shadow:none !important;page-break-after:always;break-after:page;overflow:hidden;
+    print-color-adjust:exact;-webkit-print-color-adjust:exact;
+    display:block !important;
+  }
+  body > #pdf-root .pdf-page:last-child{page-break-after:auto;break-after:auto;}
+  body > #pdf-root .pnum,body > #pdf-root .pfoot{position:static;float:right;margin-top:3mm;}
+  /* 空间功能等长章节：两栏排版，减少页数 */
+  body > #pdf-root .pdf-page.pf-cols{columns:2;column-gap:6mm;column-fill:auto;}
+  body > #pdf-root .pdf-page.pf-cols .pdf-h1{column-span:all;}
+  body > #pdf-root .pdf-page.pf-cols .pef-sec{column-span:all;}
+  body > #pdf-root .pdf-page.pf-cols .pdf-h2{break-after:avoid;page-break-after:avoid;}
+  body > #pdf-root .pdf-page.pf-cols .pdf-line{break-inside:avoid;page-break-inside:avoid;}
+  body > #pdf-root .pdf-page.pf-cols .pdf-chiprow{break-inside:avoid;page-break-inside:avoid;}
+  body > #pdf-root .pdf-page.pf-tight .pdf-line{line-height:1.6 !important;margin:1px 0 !important;}
+  body > #pdf-root .pdf-page.pf-tight .pdf-h2{margin:9px 0 4px !important;}
+  body > #pdf-root .pdf-page.pf-tight .pdf-h3{margin:8px 0 3px !important;}
+  body > #pdf-root .pdf-page.pf-small .pdf-line{font-size:10.5px !important;}
+  body > #pdf-root .pdf-page.pf-small .pdf-chip{font-size:9.5px !important;padding:1px 5px !important;}
 }
 </style>
 <script>
@@ -754,7 +798,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
 <!-- ===== MODAL: export pdf hint ===== -->
     <h3>📄 导出 PDF 转发微信</h3>
-    <p>填写完成后，点页面底部橙色「生成 PDF」按钮，生成后可直接转发到微信。</p>
+    <p>填完后点页面底部橙色「生成 PDF」。会弹出手机自带的打印页面，在页面顶部选“保存为 PDF”（有的手机叫“导出为 PDF”），保存后就能直接转发微信；想改内容点“返回”。</p>
     <button class="btn" style="background:var(--line);color:var(--ink);" onclick="closeModal()">知道了</button>
   </div>
 </div>
@@ -1263,6 +1307,7 @@ function buildPdfDom(){
 
     });
     page.innerHTML = html;
+    page.dataset.sec = si;
     root.appendChild(page);
   });
 
@@ -1273,55 +1318,101 @@ function buildPdfDom(){
     p.appendChild(num);
   });
 
+  autoLayoutPages(root);
   return allPages.length;
+}
+
+/* 让长章节（如 02 空间功能）自动分栏、必要时缩小字号，
+   目标：每个章节 1~2 页，避免整块内容被挤到页尾 */
+function autoLayoutPages(root){
+  const pages = Array.from(root.querySelectorAll('.pdf-page'));
+  const MAXH = 1090, GAP = 14;
+  const isCover = el => el.querySelector('.cover');
+  // 把页面按 pdf-h2 切成块
+  function blocksOf(p){
+    let cur=null; const arr=[];
+    Array.from(p.children).forEach(c=>{
+      if(c.classList.contains('pnum')||c.classList.contains('pfoot')) return;
+      if(c.classList.contains('pdf-h2')){ if(cur) arr.push(cur); cur=[c]; }
+      else if(cur) cur.push(c); else arr.push([c]);
+    });
+    if(cur) arr.push(cur);
+    return arr;
+  }
+  const H = els => els.reduce((a,e)=>a+(e.offsetHeight||0),0);
+  function colsHTML(groups){
+    return '<div style="display:flex;gap:6mm;align-items:flex-start;width:100%;">'+
+      groups.map(g=>'<div style="flex:1 1 0;min-width:0;">'+g.map(e=>e.outerHTML).join('')+'</div>').join('')+'</div>';
+  }
+  let out=[];
+  pages.slice().forEach(p=>{
+    if(isCover(p)){ out.push(p); return; }
+    const sec = SECTIONS[p.dataset.sec];
+    let blocks = blocksOf(p);
+    let nodes = blocks.flat();
+    const head = nodes.filter(e=>e.classList.contains('pef-sec')||e.classList.contains('pdf-h1'));
+    let body = nodes.filter(e=>!e.classList.contains('pef-sec')&&!e.classList.contains('pdf-h1'));
+    const mkExtra=()=>{ const d=document.createElement('div'); d.className=p.className; d.dataset.sec=p.dataset.sec;
+      d.innerHTML='<div class="pef-sec">'+sec.num+' / '+sec.en+'</div><div class="pdf-h1">'+sec.cn+'（续）</div>'; return d; };
+    p.classList.add('pf-tight');
+    const pageList=[p];
+    let cur=p, curNodes=[];
+    // 逐块装：尽量双栏均衡，装不下开新页
+    const flush=()=>{
+      // curNodes 分为两列（均衡）
+      const hs=curNodes.map(e=>e.offsetHeight||0);
+      const cols=[[],[]]; const ch=[0,0];
+      hs.map((hh,i)=>({hh,i})).sort((a,b)=>b.hh-a.hh).forEach(({hh,i})=>{ const k=ch[0]<=ch[1]?0:1; cols[k].push(i); ch[k]+=hh+GAP; });
+      cols.forEach(c=>c.sort((a,b)=>a-b));
+      const wrapped=document.createElement('div');
+      wrapped.style.cssText='display:flex;gap:6mm;align-items:flex-start;width:100%;';
+      cols.forEach(c=>{ const d=document.createElement('div'); d.style.cssText='flex:1 1 0;min-width:0;';
+        c.forEach(i=>d.appendChild(curNodes[i])); wrapped.appendChild(d); });
+      // 清掉旧内容（保留 head/pnum/pfoot）
+      Array.from(cur.children).forEach(c=>{ if(!c.classList.contains('pnum')&&!c.classList.contains('pfoot')&&!c.classList.contains('pef-sec')&&!c.classList.contains('pdf-h1')) c.remove(); });
+      cur.appendChild(wrapped);
+      curNodes=[];
+    };
+    let useSmall=false;
+    for(let bi=0;bi<body.length;bi++){
+      const e=body[bi];
+      const nextH=H(curNodes)+(curNodes.length?GAP:0)+(e.offsetHeight||0);
+      if(nextH>MAXH && curNodes.length){
+        flush();
+        if(H([e])>MAXH){ e.classList.add('break-inside-auto'); }
+        cur=mkExtra(); pageList.push(cur); root.insertBefore(cur, pageList[pageList.indexOf(cur)-1].nextSibling);
+      }
+      cur.appendChild(e); curNodes.push(e);
+      if(H(curNodes)>MAXH*0.93 && !useSmall && bi<body.length-1){
+        // 试一下缩小字号能否塞完剩余
+        pageList.forEach(pg=>pg.classList.add('pf-small')); useSmall=true;
+      }
+      if(H(curNodes)>MAXH && curNodes.length>1){ const last=curNodes.pop(); flush(); cur=mkExtra(); pageList.push(cur); root.insertBefore(cur, pageList[pageList.indexOf(cur)-1].nextSibling); cur.appendChild(last); curNodes=[last]; }
+    }
+    flush();
+    out.push(...pageList);
+  });
+  const all = root.querySelectorAll('.pdf-page');
+  all.forEach((p,i)=>{
+    const num = p.querySelector('.pnum');
+    if(num) num.textContent = (i+1)+' / '+all.length;
+  });
 }
 
 function stripTags(s){return (s||'').replace(/<br\s*\/?>/gi,' · ').replace(/<[^>]+>/g,'');}
 function escHtml(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 
 async function generatePDF(){
-  showToast('正在生成 PDF，请稍候…');
-  const pageCount = buildPdfDom();
-  const root = document.getElementById('pdf-root');
-  const {jsPDF} = window.jspdf;
-  const pdf = new jsPDF({unit:'px', format:[794,1123], orientation:'portrait'});
-
-  for(let i=0;i<pageCount;i++){
-    const node = root.querySelectorAll('.pdf-page')[i];
-    try{
-      const canvas = await html2canvas(node, {
-        scale:2, width:794, height:1123,
-        backgroundColor:'#F5F0E8', useCORS:true, logging:false
-      });
-      const imgData = canvas.toDataURL('image/jpeg', 0.92);
-      if(i>0) pdf.addPage([794,1123],'portrait');
-      pdf.addImage(imgData, 'JPEG', 0, 0, 794, 1123);
-    }catch(err){ console.error('page render error', err); }
-  }
-
-  const blob = pdf.output('blob');
-  const url = URL.createObjectURL(blob);
-  const filename = '浮岛住宅设计需求清单_' + new Date().toISOString().slice(0,10) + '.pdf';
-
-  // In WeChat / mobile, trigger native "open in browser" share sheet via <a download>
-  const a = document.createElement('a');
-  a.href = url; a.download = filename;
-  document.body.appendChild(a);
-
-  // iOS Safari / WeChat: use Blob URL + click; Android: direct download
+  if(pdfBusy) return;
+  pdfBusy = true;
   try{
-    a.click();
-    showToast('✅ PDF 已生成，可保存到手机后转发');
-  }catch(e){
-    showToast('长按下方预览可保存');
-  }
-
-  // Also open preview so user can long-press to share (WeChat friendly)
-  openPdfPreview(url, filename);
-
-  // revoke after delay
-  setTimeout(()=>{ URL.revokeObjectURL(url); }, 60*1000);
+    showToast('请在打印页面选“保存为 PDF”');
+    buildPdfDom();
+    document.title = '浮岛住宅设计需求清单_' + new Date().toISOString().slice(0,10);
+    setTimeout(function(){ try{ window.print(); }finally{ pdfBusy = false; } }, 300);
+  }catch(e){ pdfBusy = false; alert('生成失败：' + e.message); }
 }
+window.addEventListener('afterprint',function(){});
 
 /* Preview modal with PDF embed + share hint */
 function openPdfPreview(url, filename){
@@ -1334,7 +1425,7 @@ function openPdfPreview(url, filename){
       <div class="modal" style="max-width:440px;position:relative;">
         <span class="close-x" onclick="document.getElementById('pdfPreview').classList.remove('show')">×</span>
         <h3>📄 PDF 已生成</h3>
-        <p style="font-size:12px;">下方为 PDF 预览，<b>长按预览图 → 保存 / 转发给设计师</b>。<br>也可先下载文件再分享。</p>
+        <p style="font-size:12px;">下方为 PDF 预览，<b>在打开的页面里点分享/下载，或长按预览图保存</b>。<br>也可先下载文件再分享。</p>
         <iframe id="pdfFrame" style="width:100%;height:340px;border:1px solid var(--line);border-radius:12px;background:#fff;"></iframe>
         <a id="pdfDownBtn" class="btn btn-primary" style="display:block;margin-top:12px;text-decoration:none;">⬇️ 下载 / 保存 PDF</a>
         <button class="btn" style="background:var(--line);color:var(--ink);margin-top:8px;" onclick="document.getElementById('pdfPreview').classList.remove('show')">关闭</button>
@@ -1350,7 +1441,7 @@ function openPdfPreview(url, filename){
 
 function openShareModal(){
   const m=document.getElementById('shareModal');
-  m.querySelector('.modal').innerHTML='<div class="close-x" onclick="closeModal()">×</div><h3>📄 导出 PDF 转发微信</h3><p>填写完成后，点页面底部橙色「生成 PDF」按钮，生成后可直接转发到微信。</p><button class="btn" onclick="closeModal()">知道了</button>';
+  m.querySelector('.modal').innerHTML='<div class="close-x" onclick="closeModal()">×</div><h3>📄 导出 PDF 转发微信</h3><p>填完后点页面底部橙色「生成 PDF」。会弹出手机自带的打印页面，在页面顶部选“保存为 PDF”（有的手机叫“导出为 PDF”），保存后就能直接转发微信；想改内容点“返回”。</p><button class="btn" onclick="closeModal()">知道了</button>';
   m.classList.add('show');
 }
 function closeModal(){document.getElementById('shareModal').classList.remove('show');}
