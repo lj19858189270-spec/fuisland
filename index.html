@@ -752,14 +752,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   <button class="btn btn-primary" id="nextBtn">下一页 ›</button>
 </div>
 
-<!-- ===== MODAL: share link ===== -->
-
-<div class="overlay" id="shareModal">
-  <div class="modal">
-    <span class="close-x" onclick="closeShareModal()">×</span>
+<!-- ===== MODAL: export pdf hint ===== -->
     <h3>📄 导出 PDF 转发微信</h3>
-    <p>填写完成后，点页面底部的橙色「生成 PDF」按钮，<br>生成的 PDF 可直接通过微信转发给设计师。</p>
-    <button class="btn btn-primary" onclick="closeShareModal()">知道了</button>
+    <p>填写完成后，点页面底部橙色「生成 PDF」按钮，生成后可直接转发到微信。</p>
+    <button class="btn" style="background:var(--line);color:var(--ink);" onclick="closeModal()">知道了</button>
   </div>
 </div>
 
@@ -853,7 +849,15 @@ const SECTIONS = [
     num:"02", cn:"空间功能", en:"SPACE FUNCTION",
     intro:"家的功能，从来不是由房间名字决定的，而是由您的生活方式所定义。<br>本章节会梳理您与家人的日常居家习惯和空间需求。我们将从真实的生活场景里，找到空间该有的功能答案。",
     blocks:[
-      { sub:"玄关", en:"FOYER", label:"玄关", defaultNote:"我们会为您默认考虑到以下功能区，若不需要，请取消勾选：", default:["换鞋区（鞋柜+换鞋凳）","衣帽区","临时置物区（拆快递+购物袋不落地）","外出物品收纳区（儿童车、行李箱、露营装备等防尘）"], fields:[
+      { sub:"房间需求规划", en:"ROOM PLAN", label:"房间需求规划",
+        hint:"简单写下需要几个房间、想要哪些功能即可，每间怎么布置后续一起细化。",
+        fields:[
+          {type:"number", id:"rp_count", q:"需要几个房间（含卧室）", unit:"间", placeholder:"如 3"},
+          {type:"check", id:"rp_func", q:"这些房间需要哪些功能（可多选）",
+           options:["主卧","次卧","儿童房","长辈房","客房","书房","多功能房","衣帽间","储藏间"], withOther:true},
+          {type:"textarea", id:"rp_note", q:"补充说明（可选）", placeholder:"如：主卧希望朝南、需要一间能做榻榻米的房间"},
+        ]},
+{ sub:"玄关", en:"FOYER", label:"玄关", defaultNote:"我们会为您默认考虑到以下功能区，若不需要，请取消勾选：", default:["换鞋区（鞋柜+换鞋凳）","衣帽区","临时置物区（拆快递+购物袋不落地）","外出物品收纳区（儿童车、行李箱、露营装备等防尘）"], fields:[
         {type:"radio", id:"foyer_cabinet", q:"1. 现在的鞋柜是否够用？", options:["够用","不够","多了"], group:"foyer_cabinet"},
         {type:"number", id:"foyer_len", q:"2. 现在鞋柜容积 — 长度", placeholder:"0", unit:"m"},
         {type:"number", id:"foyer_h", q:"鞋柜高度", placeholder:"0", unit:"m"},
@@ -969,6 +973,7 @@ const SECTIONS = [
         {type:"check", id:"other_rooms", q:"除以上空间，还需要哪些功能房间或功能区？", options:["储藏室","保姆间","书房","家庭办公","电竞房","茶室","家庭影院","棋牌室","健身房","瑜伽室","琴房","收藏室"]},
         {type:"textarea", id:"other_extra", q:"若有未提及需求，请告知", placeholder:"选填"},
       ]},
+      ,,
     ]
   },
   {
@@ -1044,7 +1049,7 @@ function buildForm(){
 
         if(f.type==='text' || f.type==='number'){
           const cls = f.type==='number'?'num':'txt';
-          const attrs = `type="${f.type}" id="${f.id}" placeholder="${f.placeholder||''}" ${f.disabled?'disabled':''}`;
+          const attrs = `type="${f.type}" id="${f.id}" placeholder="${f.placeholder||''}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" ${f.disabled?'disabled':''}`;
           if(f.unit){
             html += `<div class="inline-fields"><input class="${cls}" ${attrs}><span class="unit">${f.unit}</span></div>`;
           } else {
@@ -1132,9 +1137,15 @@ function showPage(i){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
+let pdfBusy = false;
 document.getElementById('nextBtn').addEventListener('click', ()=>{
   if(currentPage < SECTIONS.length-1){ showPage(currentPage+1); }
-  else { generatePDF(); }
+  else {
+    if(pdfBusy){ showToast('PDF 正在生成，请稍候…'); return; }
+    pdfBusy = true;
+    try{ generatePDF(); }catch(err){ pdfBusy=false; throw err; }
+    setTimeout(()=>{ pdfBusy=false; }, 3000);
+  }
 });
 document.getElementById('prevBtn').addEventListener('click', ()=>{ if(currentPage>0) showPage(currentPage-1); });
 navItems().forEach(n=>n.addEventListener('click', ()=>showPage(Number(n.dataset.page))));
@@ -1248,6 +1259,8 @@ function buildPdfDom(){
           }
         }
       });
+
+
     });
     page.innerHTML = html;
     root.appendChild(page);
@@ -1335,48 +1348,12 @@ function openPdfPreview(url, filename){
   ov.classList.add('show');
 }
 
-/* =====================================================================
-   SHARE / QR CODE — for distributing the blank form
-==================================================================== */
-function getShareUrl(){
-  // The live URL of this page. In production, replace with your deployed link.
-  return window.location.href.split('#')[0];
-}
-
-// We use a lightweight QR generator (QRious CDN) when modal opens
 function openShareModal(){
-  const url = getShareUrl();
-  document.getElementById('shareLink').value = url;
-  const modal = document.getElementById('shareModal');
-  modal.classList.add('show');
-  // generate QR code
-  const qrBox = document.getElementById('qrBox');
-  qrBox.innerHTML = '';
-  // Dynamically load QRious to keep initial payload small
-  if(!window.QRious){
-    const s = document.createElement('script');
-    s.src = 'https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js';
-    s.onload = ()=>drawQR(url, qrBox);
-    document.head.appendChild(s);
-  } else drawQR(url, qrBox);
+  const m=document.getElementById('shareModal');
+  m.querySelector('.modal').innerHTML='<div class="close-x" onclick="closeModal()">×</div><h3>📄 导出 PDF 转发微信</h3><p>填写完成后，点页面底部橙色「生成 PDF」按钮，生成后可直接转发到微信。</p><button class="btn" onclick="closeModal()">知道了</button>';
+  m.classList.add('show');
 }
-function drawQR(url, box){
-  const canvas = document.createElement('canvas');
-  canvas.width = 360; canvas.height = 360;
-  box.appendChild(canvas);
-  new QRious({element:canvas, value:url, size:360, level:'M', foreground:'#2C4C3B', background:'#ffffff'});
-}
-function closeModal(){ document.getElementById('shareModal').classList.remove('show'); }
-function copyLink(){
-  const link = document.getElementById('shareLink').value;
-  if(navigator.clipboard){ navigator.clipboard.writeText(link).then(()=>showToast('🔗 链接已复制')); }
-  else { showToast('请手动复制链接'); }
-}
-
-// expose for debugging
-window.openShareModal = openShareModal;
-window.closeModal = closeModal;
-window.copyLink = copyLink;
+function closeModal(){document.getElementById('shareModal').classList.remove('show');}
 
 /* =====================================================================
    TOAST
@@ -1396,9 +1373,10 @@ window.addEventListener('DOMContentLoaded', ()=>{
   showPage(0);
   // floating share button (bottom-right, above bottom bar)
   const fab = document.createElement('button');
-  fab.innerHTML = '📤 分发清单';
+  fab.innerHTML = '📄 导出PDF';
   fab.style.cssText = 'position:fixed;right:14px;bottom:78px;z-index:70;background:var(--accent);color:#fff;border:none;border-radius:24px;padding:10px 16px;font-size:13px;font-weight:700;box-shadow:0 4px 14px rgba(44,76,59,.35);font-family:inherit;';
   fab.addEventListener('click', openShareModal);
+  fab.title = '生成PDF转发微信';
   document.body.appendChild(fab);
 });
 </script>
